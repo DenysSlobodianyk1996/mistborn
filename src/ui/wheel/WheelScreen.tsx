@@ -1,9 +1,11 @@
+import { useNavigate } from 'react-router';
 import { useStrings } from '../../i18n';
 import { Wheel } from './Wheel';
 
 /** The Wheel screen (design: Main.dc.html). */
 export function WheelScreen() {
   const t = useStrings();
+  const navigate = useNavigate();
   return (
     <section className="screen">
       <header className="screen__header">
@@ -12,7 +14,7 @@ export function WheelScreen() {
       </header>
 
       <div className="wheel-screen__wheel">
-        <Wheel />
+        <Wheel onSelect={(id) => void navigate(`/metal/${id}`)} />
       </div>
 
       <section className="legend" aria-label={t.legendLabel}>

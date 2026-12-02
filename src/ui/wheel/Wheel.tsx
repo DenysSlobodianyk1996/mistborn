@@ -13,26 +13,40 @@ const LOCKED_LABEL = '?';
 /** Symbol stroke on screen, in Wheel units (design: 0.75). */
 const SYMBOL_STROKE = 0.75;
 
+/** How far the selected Segment lifts out from the centre, in Wheel units. */
+const LIFT = 5;
+
 interface WheelProps {
   /** Degrees to turn the whole Wheel (see rotationToFace). */
   rotation?: number;
+  /** The selected Metal: lifted out, the others dimmed. */
+  selectedId?: string;
+  /** Called when a Metal's Segment is tapped or activated with Enter/Space. */
+  onSelect?: (id: string) => void;
 }
 
 /**
  * The Wheel: 16 Segments as focusable buttons, plus Quarter labels.
  * Layout comes from wheel-geometry, names from Content; this is only drawing.
  */
-export function Wheel({ rotation = 0 }: WheelProps) {
+export function Wheel({ rotation = 0, selectedId, onSelect }: WheelProps) {
   const locale = useLocale();
   const t = useStrings();
   const { segments, quarters } = getWheel(locale);
 
   return (
-    <svg className="wheel" viewBox={WHEEL_VIEWBOX} role="group" aria-label={t.wheelLabel}>
+    <svg className="wheel" data-has-selection={selectedId ? true : undefined} viewBox={WHEEL_VIEWBOX} role="group" aria-label={t.wheelLabel}>
       <circle className="wheel__rim" r={96} />
       <circle className="wheel__rim wheel__rim--dotted" r={106} />
       {segments.map((s) => (
-        <Segment key={s.id} segment={s} rotation={rotation} unknownLabel={t.unknownSlot} />
+        <Segment
+          key={s.id}
+          segment={s}
+          rotation={rotation}
+          unknownLabel={t.unknownSlot}
+          selected={s.id === selectedId}
+          onSelect={onSelect}
+        />
       ))}
       {quarters.map((q) => {
         const p = quarterLabelAnchor(q.id, rotation);
@@ -56,10 +70,14 @@ function Segment({
   segment: s,
   rotation,
   unknownLabel,
+  selected,
+  onSelect,
 }: {
   segment: WheelSegment;
   rotation: number;
   unknownLabel: string;
+  selected: boolean;
+  onSelect: ((id: string) => void) | undefined;
 }) {
   const shape = segmentShape(s, rotation);
   const unknown = s.kind === 'unknown';
@@ -75,6 +93,12 @@ function Segment({
   const scale = (shape.symbol.r * 1.344) / SYMBOL_GRID;
   const half = (SYMBOL_GRID / 2) * scale;
 
+  const midAngle = (((shape.startAngle + shape.endAngle) / 2) * Math.PI) / 180;
+  const lift = selected ? `translate(${LIFT * Math.cos(midAngle)} ${LIFT * Math.sin(midAngle)})` : undefined;
+  const select = () => {
+    if (!unknown) onSelect?.(s.id);
+  };
+
   return (
     <g
       className="segment"
@@ -85,6 +109,16 @@ function Segment({
       tabIndex={0}
       aria-label={accessibleName}
       aria-disabled={unknown || undefined}
+      aria-current={selected || undefined}
+      data-selected={selected || undefined}
+      transform={lift}
+      onClick={select}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          select();
+        }
+      }}
     >
       <path className="segment__shape" d={shape.path} />
       <circle className="segment__roundel" cx={shape.symbol.x} cy={shape.symbol.y} r={shape.symbol.r} />
