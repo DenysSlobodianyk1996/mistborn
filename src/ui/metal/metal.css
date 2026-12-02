@@ -54,18 +54,17 @@
   outline-offset: 2px;
 }
 
-/* The Wheel peeks from above the sheet, selected Segment facing down. */
+/*
+ * The whole Wheel sits above the sheet, selected Segment facing down. Never
+ * cropped (owner's call, overriding the -84px peek in Detail.dc.html).
+ */
 .metal-screen__wheel {
   position: relative;
-  height: 236px;
-  overflow: hidden;
+  padding-bottom: 8px; /* the lifted Segment clears the sheet's edge */
 }
 .metal-screen__wheel-inner {
-  position: absolute;
-  left: 50%;
-  top: -84px;
-  width: 300px;
-  transform: translateX(-50%);
+  width: min(300px, 100% - 32px);
+  margin: 0 auto;
 }
 
 /* Sheet */
