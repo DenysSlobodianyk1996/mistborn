@@ -58,6 +58,13 @@ describe('Glossary content check', () => {
     expect(checkGlossary(entries)).toContainEqual(expect.stringMatching(/allomancy.*no-such-entry/));
   });
 
+  it('fails when a seeAlso link is one-way', () => {
+    const entries = broken((e) => {
+      entry(e, 'vin').seeAlso = [...(entry(e, 'vin').seeAlso ?? []), 'luthadel'];
+    });
+    expect(checkGlossary(entries)).toContainEqual(expect.stringMatching(/vin.*luthadel.*not.*back|luthadel.*vin/));
+  });
+
   it('fails on duplicate ids', () => {
     const entries = broken((e) => {
       entry(e, 'vin').id = 'kelsier';
@@ -78,6 +85,52 @@ describe('Glossary content check', () => {
   it('fails when a Glossary category has no entry', () => {
     const entries = GLOSSARY_ENTRIES.filter((e) => e.category !== 'powers');
     expect(checkGlossary(entries)).toContainEqual(expect.stringMatching(/powers/));
+  });
+});
+
+describe('Glossary entries', () => {
+  // The EN glossary inventory of docs/content-catalogue.md (writing-group entries excluded).
+  const INVENTORY: Record<string, string[]> = {
+    magic: [
+      'allomancy', 'allomantic-metals', 'allomantic-pulse', 'anchor', 'bronzepulse', 'burn', 'coppercloud',
+      'extinguish', 'flare', 'ironpull', 'metalmind', 'pull', 'push', 'tap', 'riot', 'soothe', 'feruchemy',
+      'feruchemist', 'hemalurgy', 'steel-inquisitor', 'mistsickness', 'hazekiller',
+    ],
+    mistings: ['misting', 'mistborn', 'coinshot', 'lurcher', 'thug', 'rioter', 'seeker', 'smoker', 'soother', 'tineye'],
+    metals: [
+      'iron', 'steel', 'tin', 'pewter', 'zinc', 'brass', 'copper', 'bronze', 'atium', 'malatium', 'gold',
+      'electrum', 'aluminum', 'duralumin',
+    ],
+    people: [
+      'alendi', 'allrianne', 'beldre', 'breeze', 'camon', 'cett', 'clubs', 'demoux', 'dockson', 'elend',
+      'fatren', 'felt', 'goradel', 'hammond', 'hoid', 'janarle', 'jastes', 'kelsier', 'kwaan', 'lord-ruler',
+      'mare', 'noorden', 'oreseur', 'penrod', 'quellion', 'reen', 'renoux', 'sazed', 'shan-elariel', 'spook',
+      'straff', 'telden', 'tindwyl', 'vin', 'yeden', 'yomen',
+    ],
+    'kandra-terris': [
+      'blessing', 'kandra', 'generations', 'haddek', 'homeland', 'kanpaar', 'melaan', 'tensoon', 'trustwarren',
+      'synod', 'terris', 'tathingdwen', 'worldbringers', 'keeper',
+    ],
+    places: [
+      'ashfalls', 'ashmounts', 'burnlands', 'canton', 'channerel', 'conventical-of-seran', 'deepness', 'dominance',
+      'fadrex', 'final-empire', 'khlennium', 'koloss', 'kredik-shaw', 'luthadel', 'mist', 'mistwraith',
+      'new-empire', 'pits-of-hathsin', 'siege-of-luthadel', 'skaa', 'steel-ministry', 'storage-cavern', 'urteau',
+      'well-of-ascension', 'collapse', 'ascension',
+    ],
+    powers: ['preservation', 'ruin'],
+  };
+
+  it.each(Object.entries(INVENTORY))('cover the %s inventory', (category, ids) => {
+    const missing = ids.filter((id) => !GLOSSARY_ENTRIES.some((e) => e.id === id && e.category === category));
+    expect(missing).toEqual([]);
+  });
+
+  it('veil spoiler-sensitive aliases until their Book', () => {
+    const aliasBook = (id: string, en: string) =>
+      GLOSSARY_ENTRIES.find((e) => e.id === id)?.aliases?.find((a) => a.text.en === en)?.firstBook;
+    expect(aliasBook('lord-ruler', 'Rashek')).toBe(1);
+    expect(aliasBook('sazed', 'Hero of Ages')).toBe(3);
+    expect(aliasBook('cett', 'Ashweather')).toBe(2);
   });
 });
 

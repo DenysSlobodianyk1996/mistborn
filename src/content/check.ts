@@ -90,7 +90,7 @@ function checkMetalFacts(m: MetalRecord): string[] {
  * The content check for Glossary entries: unique kebab-case ids, a valid
  * Glossary category, a First book on every entry and alias (an alias never
  * before its entry), title and definition in both Locales, `seeAlso` targets
- * that exist, Metal entries pointing at a Metal on the Wheel (not before it),
+ * that exist and link back (symmetric), Metal entries pointing at a Metal on the Wheel (not before it),
  * and at least one entry per Glossary category. Empty list = valid.
  */
 export function checkGlossary(
@@ -128,6 +128,9 @@ export function checkGlossary(
     for (const target of e.seeAlso ?? []) {
       if (target === e.id) problems.push(`${e.id}: seeAlso points at itself`);
       else if (!ids.has(target)) problems.push(`${e.id}: seeAlso target ${target} does not exist`);
+      else if (!entries.some((t) => t.id === target && (t.seeAlso ?? []).includes(e.id))) {
+        problems.push(`${e.id}: seeAlso target ${target} does not link back`);
+      }
     }
 
     if (e.metalId !== undefined) {
