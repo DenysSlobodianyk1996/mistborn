@@ -43,7 +43,8 @@ body {
 
 /* Screen chrome */
 .screen__header {
-  padding: 20px 16px 8px 20px;
+  /* Android edge-to-edge (and notched phones): clear the status bar. */
+  padding: calc(20px + env(safe-area-inset-top)) 16px 8px 20px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -190,7 +191,7 @@ body { overflow-x: hidden; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px 32px;
+  padding: calc(20px + env(safe-area-inset-top)) 32px 20px;
 }
 .topbar__title {
   margin: 0;
@@ -222,6 +223,6 @@ body { overflow-x: hidden; }
 .nav--top .nav__icon { display: none; }
 .nav--top .nav__link[aria-current='page'] { background: #1b2027; }
 
-.shell[data-layout='wide'] .screen__header { padding: 8px 32px 0; }
+.shell[data-layout='wide'] .screen__header { padding: 8px 32px 0; } /* under the topbar */
 .shell[data-layout='wide'] .wheel-screen__wheel { max-width: 600px; }
 .shell[data-layout='wide'] .legend { max-width: 600px; margin: 6px auto 0; }

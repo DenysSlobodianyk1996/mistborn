@@ -16,12 +16,13 @@ const scope = base.startsWith('/') ? base : './';
 const OTHER_LOCALES = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
 
 // The PWA plugin emits the default Locale's manifest; this emits the others
-// beside it, and a 404.html copy of the page as the SPA fallback for GitHub
-// Pages, so deep links still load the app. All of them get precached.
-function extraPwaFiles(): Plugin {
+// beside it (precached), and a 404.html copy of the page as the SPA fallback
+// for GitHub Pages, so deep links still load the app (not precached: see
+// globIgnores). The Android (Capacitor) build needs neither.
+function extraPwaFiles(mode: string): Plugin {
   return {
     name: 'allomancy-wheel:extra-pwa-files',
-    apply: 'build',
+    apply: (_config, { command }) => command === 'build' && mode !== CAPACITOR_MODE,
     enforce: 'post',
     generateBundle(_options, bundle) {
       for (const locale of OTHER_LOCALES) {
@@ -43,7 +44,7 @@ export default defineConfig(({ mode }) => ({
   base,
   plugins: [
     react(),
-    extraPwaFiles(),
+    extraPwaFiles(mode),
     VitePWA({
       // The Android app ships its files in the APK: no service worker there.
       disable: mode === CAPACITOR_MODE,

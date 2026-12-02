@@ -35,6 +35,7 @@ function emulateReducedMotion() {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('Segment → Metal detail animation', () => {
@@ -90,6 +91,25 @@ describe('Segment → Metal detail animation', () => {
 
     await new Promise((r) => setTimeout(r, 800));
     expect(screen.getByRole('heading', { level: 1, name: 'Мідь' })).toBeInTheDocument();
+  });
+
+  it('puts the Wheel back in place when a neighbour cancels the return', async () => {
+    // jsdom has no layout: give the Wheel screen's Wheel a different box than the detail's.
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      const big = this.classList.contains('wheel-screen__wheel');
+      return DOMRect.fromRect(big ? { x: 10, y: 120, width: 360, height: 360 } : { x: 60, y: 40, width: 200, height: 200 });
+    });
+    const { user, container } = renderApp();
+    await user.click(wheel().getByRole('button', { name: /^Сталь —/ }));
+    await new Promise((r) => setTimeout(r, 1200)); // opening done
+    await user.click(backLink());
+    await new Promise((r) => setTimeout(r, 150)); // mid-return
+    await user.click(screen.getByRole('button', { name: 'Наступний метал' }));
+
+    await new Promise((r) => setTimeout(r, 800));
+    expect(screen.getByRole('heading', { level: 1, name: 'Мідь' })).toBeInTheDocument();
+    const flip = container.querySelector<HTMLElement>('.metal-screen__wheel-flip');
+    expect(flip?.style.transform ?? '').toMatch(/^(none)?$/);
   });
 
   it('plays the same way on a wide screen, the detail on the right', async () => {

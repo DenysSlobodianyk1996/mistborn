@@ -17,13 +17,15 @@ def keystorePassword = env.ANDROID_KEYSTORE_PASSWORD
 def signingAlias = env.ANDROID_KEYSTORE_ALIAS
 def signingKeyPassword = env.ANDROID_KEYSTORE_KEY_PASSWORD ?: keystorePassword
 def signRelease = keystoreFile as boolean
-if (signRelease && !(keystorePassword && signingAlias)) {
-    throw new GradleException(
-        "ANDROID_KEYSTORE_FILE is set, but ANDROID_KEYSTORE_PASSWORD or ANDROID_KEYSTORE_ALIAS is missing. " +
-        "Set all of them to sign, or none for an unsigned build.")
-}
+// Only a release build cares: debug builds ignore a half-set environment.
 gradle.taskGraph.whenReady { graph ->
-    if (!signRelease && graph.allTasks.any { it.name ==~ /(assemble|bundle)Release/ }) {
+    if (!graph.allTasks.any { it.name ==~ /(assemble|bundle|package)Release/ }) return
+    if (signRelease && !(keystorePassword && signingAlias)) {
+        throw new GradleException(
+            "ANDROID_KEYSTORE_FILE is set, but ANDROID_KEYSTORE_PASSWORD or ANDROID_KEYSTORE_ALIAS is missing. " +
+            "Set all of them to sign, or none for an unsigned build.")
+    }
+    if (!signRelease) {
         logger.warn("WARNING: ANDROID_KEYSTORE_FILE not set: the release build is UNSIGNED.")
     }
 }
@@ -34,6 +36,7 @@ android {
     defaultConfig {
         applicationId "app.allomancywheel"
         minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -44,7 +47,7 @@ android {
         }
     }
     signingConfigs {
-        if (signRelease) {
+        if (signRelease && keystorePassword && signingAlias) {
             release {
                 storeFile file(keystoreFile)
                 storePassword keystorePassword
@@ -60,7 +63,7 @@ android {
             versionNameSuffix "-debug"
         }
         release {
-            if (signRelease) {
+            if (signRelease && keystorePassword && signingAlias) {
                 signingConfig signingConfigs.release
             }
             minifyEnabled true

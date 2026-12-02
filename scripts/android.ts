@@ -29,7 +29,9 @@ function fail(message: string): never {
 }
 
 function run(command: string, args: string[], cwd = root): void {
-  const { status } = spawnSync(command, args, { cwd, stdio: 'inherit', env: process.env });
+  // On Windows npm, npx and gradlew.bat are .cmd/.bat scripts: they need a shell.
+  const shell = process.platform === 'win32';
+  const { status } = spawnSync(command, args, { cwd, stdio: 'inherit', env: process.env, shell });
   if (status !== 0) fail(`${command} ${args.join(' ')} failed.`);
 }
 

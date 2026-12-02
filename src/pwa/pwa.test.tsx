@@ -6,6 +6,7 @@ import { dismissUpdate, offerUpdate } from './updates';
 afterEach(() => {
   act(() => dismissUpdate());
   document.head.querySelectorAll('link[rel="manifest"]').forEach((link) => link.remove());
+  vi.unstubAllEnvs();
 });
 
 describe('update prompt', () => {
@@ -58,5 +59,11 @@ describe('install manifest link', () => {
     const links = document.head.querySelectorAll('link[rel="manifest"]');
     expect(links).toHaveLength(1);
     expect(links[0]).toHaveAttribute('href', 'manifest.en.webmanifest');
+  });
+
+  it('adds no manifest link in the Android (Capacitor) build, which has no install manifest', () => {
+    vi.stubEnv('MODE', 'capacitor');
+    renderApp();
+    expect(document.head.querySelector('link[rel="manifest"]')).not.toBeInTheDocument();
   });
 });
