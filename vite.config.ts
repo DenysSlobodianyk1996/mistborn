@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { DEFAULT_LOCALE, LOCALES } from './src/domain/wheel.ts';
 import { ICONS, manifestFile, manifestFor } from './src/pwa/manifest.ts';
+import { CAPACITOR_MODE } from './src/pwa/mode.ts';
 
 // Base path: `./` keeps the build portable (Capacitor, any static host).
 // A GitHub Pages build sets BASE_PATH=/mistborn/ (`npm run build:pages`).
@@ -38,12 +39,14 @@ function extraPwaFiles(): Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base,
   plugins: [
     react(),
     extraPwaFiles(),
     VitePWA({
+      // The Android app ships its files in the APK: no service worker there.
+      disable: mode === CAPACITOR_MODE,
       // The page asks before activating a new version (src/pwa/UpdatePrompt).
       registerType: 'prompt',
       injectRegister: false,
@@ -66,4 +69,4 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     css: false,
   },
-});
+}));

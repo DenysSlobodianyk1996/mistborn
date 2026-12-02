@@ -11,3 +11,8 @@ node_modules/
 dist/
 .claude/worktrees/
 .scratch/
+
+# Android signing: keystores and local signing env are never committed (docs/android-build.md)
+*.jks
+*.keystore
+.env.android
