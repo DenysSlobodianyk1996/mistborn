@@ -27,6 +27,10 @@ export const POSITIONS: readonly Position[] = QUARTERS.flatMap((quarter) =>
   RINGS.flatMap((ring) => POLARITIES.map((polarity) => ({ quarter, ring, polarity }))),
 );
 
+/** The three metallic Arts, in Metal detail tab order. */
+export const ARTS = ['allomancy', 'feruchemy', 'hemalurgy'] as const;
+export type Art = (typeof ARTS)[number];
+
 export type Book = 1 | 2 | 3;
 export const BOOKS: readonly Book[] = [1, 2, 3];
 

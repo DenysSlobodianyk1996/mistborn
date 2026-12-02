@@ -20,6 +20,14 @@ const uk = {
   navSettings: 'Налаштування',
   comingSoon: 'Цей розділ ще в роботі.',
   localeLabel: 'Мова',
+  backToWheel: 'Коло',
+  prevMetal: 'Попередній метал',
+  nextMetal: 'Наступний метал',
+  artsLabel: 'Мистецтва',
+  notRevealed: 'У трилогії не розкрито',
+  mistingNotNamed: 'Імлистого в трилогії не названо',
+  pairLabel: 'Пара',
+  inBook: 'У книзі',
 };
 
 export type Strings = typeof uk;
@@ -39,6 +47,14 @@ const en: Strings = {
   navSettings: 'Settings',
   comingSoon: 'This section is on its way.',
   localeLabel: 'Language',
+  backToWheel: 'Wheel',
+  prevMetal: 'Previous metal',
+  nextMetal: 'Next metal',
+  artsLabel: 'Arts',
+  notRevealed: 'Not revealed in the trilogy',
+  mistingNotNamed: 'Misting not named in the trilogy',
+  pairLabel: 'Pair',
+  inBook: 'In Book',
 };
 
 export const STRINGS = { uk, en } satisfies Record<Locale, Strings>;

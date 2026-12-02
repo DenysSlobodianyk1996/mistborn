@@ -91,3 +91,8 @@
   stroke: var(--text);
   stroke-width: 1.1;
 }
+
+/* Selection (Metal detail): the selected Segment lifts, the others dim. */
+.wheel[data-has-selection] .segment:not([data-selected]) { opacity: 0.38; }
+.segment[data-selected] .segment__shape { fill-opacity: 0.3; stroke: var(--accent); stroke-width: 1; }
+.wheel[data-has-selection] .wheel__quarter { opacity: 0.5; }

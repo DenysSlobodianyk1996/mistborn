@@ -46,6 +46,57 @@ describe('content check', () => {
     expect(checkContent(records)).toContainEqual(expect.stringMatching(/zinc.*unobtainium/));
   });
 
+  it('fails when an Art summary is missing a Locale', () => {
+    const records = broken((r) => {
+      const fact = metal(r, 'brass').arts.feruchemy;
+      if (fact.known) fact.value.uk = ' ';
+    });
+    expect(checkContent(records)).toContainEqual(expect.stringMatching(/brass.*feruchemy.*uk/));
+  });
+
+  it('fails when a Misting name is missing a Locale', () => {
+    const records = broken((r) => {
+      const misting = metal(r, 'iron').misting;
+      if (misting.known) misting.value.en = '';
+    });
+    expect(checkContent(records)).toContainEqual(expect.stringMatching(/iron.*Misting.*en/));
+  });
+
+  it('fails when a book example is missing a Locale', () => {
+    const records = broken((r) => {
+      metal(r, 'steel').example!.text.en = '';
+    });
+    expect(checkContent(records)).toContainEqual(expect.stringMatching(/steel.*example.*en/));
+  });
+
+  it('fails on a fact with a First book outside 1–3', () => {
+    const records = broken((r) => {
+      metal(r, 'zinc').arts.hemalurgy.firstBook = 0 as never;
+    });
+    expect(checkContent(records)).toContainEqual(expect.stringMatching(/zinc.*hemalurgy.*First book/));
+  });
+
+  it('fails on an example with a First book outside 1–3', () => {
+    const records = broken((r) => {
+      metal(r, 'atium').example!.firstBook = 5 as never;
+    });
+    expect(checkContent(records)).toContainEqual(expect.stringMatching(/atium.*example.*First book/));
+  });
+
+  it('fails when a fact is revealed before its Metal', () => {
+    const records = broken((r) => {
+      metal(r, 'electrum').arts.allomancy.firstBook = 1;
+    });
+    expect(checkContent(records)).toContainEqual(expect.stringMatching(/electrum.*allomancy.*before/));
+  });
+
+  it('fails when a Metal has no Allomancy summary', () => {
+    const records = broken((r) => {
+      metal(r, 'tin').arts.allomancy = { known: false, firstBook: 1 };
+    });
+    expect(checkContent(records)).toContainEqual(expect.stringMatching(/tin.*Allomancy/));
+  });
+
   it('fails when there are not exactly 16 Segments', () => {
     const records = broken((r) => {
       r.pop();
@@ -64,7 +115,8 @@ describe('content check', () => {
     const records = broken((r) => {
       const i = r.findIndex((x) => x.kind === 'unknown');
       const slot = r[i]!;
-      r[i] = { ...slot, kind: 'metal', name: { uk: 'Х', en: 'X' } };
+      const { misting, arts } = metal(r, 'gold');
+      r[i] = { ...slot, kind: 'metal', name: { uk: 'Х', en: 'X' }, misting, arts };
     });
     expect(checkContent(records)).toContainEqual(expect.stringMatching(/Unknown slot/));
   });
