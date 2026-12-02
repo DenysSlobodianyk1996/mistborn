@@ -1,0 +1,202 @@
+/* Glossary screen. Values follow docs/design/ash-and-mist/Glossary.dc.html. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.glossary__header {
+  position: relative;
+  padding: 22px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.glossary .screen__title { font-size: 32px; line-height: 1; }
+
+.glossary__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #2c333d;
+  border-radius: 14px;
+  background: #15191e;
+}
+.glossary__search:focus-within { border-color: var(--mist); }
+.glossary__search-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.glossary__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: 400 15px var(--font-text);
+}
+.glossary__input::placeholder { color: var(--text-locked); }
+
+.glossary__groupings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #2c333d;
+  border-radius: 12px;
+}
+.glossary__grouping {
+  min-height: 40px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font: 500 13px var(--font-text);
+  cursor: pointer;
+}
+.glossary__grouping[aria-pressed='true'] {
+  background: var(--surface-raised);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.glossary__groups {
+  position: relative;
+  padding: 12px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.glossary__empty {
+  margin: 24px 0 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Group accents: category colours from the design; other Groupings use the mist. */
+.glossary-group { --dot: var(--mist); }
+.glossary-group[data-category='magic'] { --dot: #8fb4e3; }
+.glossary-group[data-category='mistings'] { --dot: #d6b36a; }
+.glossary-group[data-category='metals'] { --dot: #c8ced6; }
+.glossary-group[data-category='people'] { --dot: #c9d6e3; }
+.glossary-group[data-category='kandra-terris'] { --dot: #b9a6e0; }
+.glossary-group[data-category='places'] { --dot: #86c7b5; }
+.glossary-group[data-category='powers'] { --dot: #e0a487; }
+
+.glossary-group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: rgba(21, 25, 30, 0.85);
+  overflow: hidden;
+}
+.glossary-group__toggle {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: 600 14px var(--font-text);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.glossary-group__title,
+.glossary-group__count { display: flex; align-items: center; gap: 10px; }
+.glossary-group__count { gap: 8px; color: var(--text-muted); font-weight: 500; font-size: 13px; }
+.glossary-group__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+.glossary-group__chevron {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.glossary-group__toggle[aria-expanded='true'] .glossary-group__chevron { transform: rotate(180deg); }
+
+.glossary-group__list { list-style: none; margin: 0; padding: 0 14px 6px; }
+.glossary-group__item { padding: 10px 0; border-top: 1px solid var(--border); scroll-margin: 120px; }
+.glossary-group__item[data-current] {
+  margin: 0 -14px;
+  padding: 10px 14px;
+  background: rgba(159, 179, 200, 0.08);
+  box-shadow: inset 3px 0 0 var(--dot);
+}
+
+.glossary-entry__head {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.glossary-entry__title { font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+.glossary-entry__book { flex: none; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--text-muted); }
+.glossary-entry__definition { margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: #b7bdc5; }
+.glossary-entry__meta { margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: var(--text-muted); }
+.glossary-entry__alias { color: var(--text-soft); }
+.glossary-entry__link { color: var(--mist); }
+.glossary-entry__link:hover { color: var(--mist-light); }
+.glossary-entry__link--veiled { color: var(--text-locked); text-decoration-style: dashed; }
+.glossary-entry__wheel {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text-soft);
+  font-size: 13px;
+  text-decoration: none;
+}
+.glossary-entry__wheel:hover { color: var(--text); border-color: var(--mist); }
+.glossary-entry__wheel-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+.glossary-veil {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px dashed #4a5563;
+  border-radius: 10px;
+  background: rgba(159, 179, 200, 0.06);
+  color: var(--text-muted);
+  font: 400 13px var(--font-text);
+  text-align: left;
+  cursor: pointer;
+}
+.glossary-veil__icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+.glossary__grouping:focus-visible,
+.glossary-group__toggle:focus-visible,
+.glossary-veil:focus-visible,
+.glossary-entry__link:focus-visible,
+.glossary-entry__wheel:focus-visible {
+  outline: 2px solid var(--mist-light);
+  outline-offset: 2px;
+}
+
+.shell[data-layout='wide'] .glossary { max-width: 760px; margin: 0 auto; }
