@@ -3,8 +3,10 @@ import { expect, type Page } from '@playwright/test';
 /** Opens the app as a first visit and answers the Welcome (all three books read). */
 export async function enterApp(page: Page, path = '/'): Promise<void> {
   await page.goto(`./#${path}`);
-  await page.getByRole('button', { name: 'Увійти в імлу' }).click();
-  await expect(wheel(page)).toBeVisible();
+  const enter = page.getByRole('button', { name: 'Увійти в імлу' });
+  await enter.click();
+  await expect(enter).toBeHidden();
+  if (path === '/') await expect(wheel(page)).toBeVisible();
 }
 
 export const wheel = (page: Page) => page.getByRole('group', { name: /Коло Алломантії: 16/ });
