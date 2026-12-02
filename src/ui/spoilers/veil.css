@@ -1,0 +1,63 @@
+/* Hidden fact in mist. Values follow docs/design/ash-and-mist/Detail.dc.html (veiled state). */
+.veil {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px;
+  border: 1px dashed #4a5563;
+  border-radius: var(--radius-card);
+  background: rgba(159, 179, 200, 0.06);
+}
+.veil__mist {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  background: var(--mist);
+  opacity: 0.08;
+  filter: blur(8px);
+  pointer-events: none;
+}
+.veil__title {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+}
+.veil__text {
+  position: relative;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #b7bdc5;
+}
+.veil__reveal {
+  position: relative;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--quarter-physical);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--mist-light);
+  font: 600 14px var(--font-text);
+  cursor: pointer;
+}
+.veil__reveal:focus-visible,
+.veil-inline:focus-visible {
+  outline: 2px solid var(--mist-light);
+  outline-offset: 2px;
+}
+
+.veil-inline {
+  display: inline;
+  min-height: 24px;
+  padding: 0 6px;
+  border: 1px dashed #4a5563;
+  border-radius: 8px;
+  background: rgba(159, 179, 200, 0.06);
+  color: var(--text-locked);
+  font: inherit;
+  cursor: pointer;
+}

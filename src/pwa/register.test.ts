@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const registerSW = vi.fn((_options?: unknown) => vi.fn());
+const registerSW = vi.fn<(options: unknown) => () => void>(() => vi.fn());
 vi.mock('virtual:pwa-register', () => ({ registerSW }));
 
 const { registerServiceWorker } = await import('./register');

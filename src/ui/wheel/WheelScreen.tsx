@@ -1,5 +1,7 @@
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useStrings } from '../../i18n';
+import { useSpoilers } from '../../settings';
+import { useLayout } from '../layout/useLayout';
 import { LocaleSwitch } from '../shell/LocaleSwitch';
 import { Wheel } from './Wheel';
 
@@ -7,6 +9,9 @@ import { Wheel } from './Wheel';
 export function WheelScreen() {
   const t = useStrings();
   const navigate = useNavigate();
+  const layout = useLayout();
+  const { readingProgress } = useSpoilers();
+  const progressLabel = { 1: t.progressChip1, 2: t.progressChip2, 3: t.progressChip3 }[readingProgress];
   return (
     <section className="screen">
       <header className="screen__header screen__header--with-actions">
@@ -14,8 +19,19 @@ export function WheelScreen() {
           <h1 className="screen__title">{t.appTitle}</h1>
           <p className="screen__subtitle">{t.wheelHint}</p>
         </div>
-        <LocaleSwitch />
+        {/* On wide screens the Locale switch lives in the top header. */}
+        {layout === 'phone' && <LocaleSwitch />}
       </header>
+
+      <div className="progress-chip">
+        <Link to="/settings" className="progress-chip__link">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="progress-chip__icon">
+            <path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z" />
+            <path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" />
+          </svg>
+          {progressLabel}
+        </Link>
+      </div>
 
       <div className="wheel-screen__wheel">
         <Wheel onSelect={(id) => void navigate(`/metal/${id}`)} />

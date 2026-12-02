@@ -1,6 +1,7 @@
 import { getWheel, type WheelSegment } from '../../content';
 import { SYMBOL_GRID, symbolFor } from '../../design/symbols';
-import { useLocale, useStrings } from '../../i18n';
+import { useLocale, useStrings, type Strings } from '../../i18n';
+import { useSpoilers } from '../../settings';
 import {
   HUB_RADIUS,
   WHEEL_VIEWBOX,
@@ -10,6 +11,7 @@ import {
 import './wheel.css';
 
 const LOCKED_LABEL = '?';
+const VEILED_LABEL = '· · ·';
 /** Symbol stroke on screen, in Wheel units (design: 0.75). */
 const SYMBOL_STROKE = 0.75;
 
@@ -32,7 +34,8 @@ interface WheelProps {
 export function Wheel({ rotation = 0, selectedId, onSelect }: WheelProps) {
   const locale = useLocale();
   const t = useStrings();
-  const { segments, quarters } = getWheel(locale);
+  const { readingProgress, revealed } = useSpoilers();
+  const { segments, quarters } = getWheel(locale, readingProgress, revealed);
 
   return (
     <svg className="wheel" data-has-selection={selectedId ? true : undefined} viewBox={WHEEL_VIEWBOX} role="group" aria-label={t.wheelLabel}>
@@ -43,7 +46,7 @@ export function Wheel({ rotation = 0, selectedId, onSelect }: WheelProps) {
           key={s.id}
           segment={s}
           rotation={rotation}
-          unknownLabel={t.unknownSlot}
+          strings={t}
           selected={s.id === selectedId}
           onSelect={onSelect}
         />
@@ -69,20 +72,22 @@ export function Wheel({ rotation = 0, selectedId, onSelect }: WheelProps) {
 function Segment({
   segment: s,
   rotation,
-  unknownLabel,
+  strings: t,
   selected,
   onSelect,
 }: {
   segment: WheelSegment;
   rotation: number;
-  unknownLabel: string;
+  strings: Strings;
   selected: boolean;
   onSelect: ((id: string) => void) | undefined;
 }) {
   const shape = segmentShape(s, rotation);
   const unknown = s.kind === 'unknown';
-  const label = s.name ?? LOCKED_LABEL;
-  const accessibleName = `${s.name ?? unknownLabel} — ${s.quarterName}, ${s.ringName}, ${s.polarityName}`;
+  const label = s.name ?? (s.veiled ? VEILED_LABEL : LOCKED_LABEL);
+  const shownName =
+    s.name ?? (s.hidden ? `${t.hiddenTitle} · ${t.bookShort} ${s.hidden.firstBook}` : t.unknownSlot);
+  const accessibleName = `${shownName} — ${s.quarterName}, ${s.ringName}, ${s.polarityName}`;
 
   // Fit the label to the arc (design: Wheel.dc.html).
   const mid = (shape.innerRadius + shape.outerRadius) / 2;
@@ -105,6 +110,7 @@ function Segment({
       data-quarter={s.quarter}
       data-ring={s.ring}
       data-kind={s.kind}
+      data-veiled={s.veiled || undefined}
       role="button"
       tabIndex={0}
       aria-label={accessibleName}
@@ -122,12 +128,14 @@ function Segment({
     >
       <path className="segment__shape" d={shape.path} />
       <circle className="segment__roundel" cx={shape.symbol.x} cy={shape.symbol.y} r={shape.symbol.r} />
-      <path
-        className="segment__symbol"
-        d={symbolFor(s.id)}
-        transform={`translate(${shape.symbol.x - half} ${shape.symbol.y - half}) scale(${scale})`}
-        strokeWidth={SYMBOL_STROKE / scale}
-      />
+      {!s.veiled && (
+        <path
+          className="segment__symbol"
+          d={symbolFor(s.id)}
+          transform={`translate(${shape.symbol.x - half} ${shape.symbol.y - half}) scale(${scale})`}
+          strokeWidth={SYMBOL_STROKE / scale}
+        />
+      )}
       <text className="segment__label" x={shape.label.x} y={shape.label.y} fontSize={fontSize} aria-hidden="true">
         {label}
       </text>
