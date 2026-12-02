@@ -1,0 +1,13 @@
+# Copyrighted book scans: local reference only, never committed (see docs/reference/README.md)
+docs/reference/**/*.jpg
+docs/reference/**/*.jpeg
+docs/reference/**/*.png
+docs/copyrights/**/*.jpg
+docs/copyrights/**/*.jpeg
+docs/copyrights/**/*.png
+
+.DS_Store
+node_modules/
+dist/
+.claude/worktrees/
+.scratch/
