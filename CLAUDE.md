@@ -11,6 +11,7 @@ Unofficial fan reference for Brandon Sanderson's Mistborn trilogy: a clickable W
 - `GLOSSARY.md`: domain language. Use these terms in code, issues and tests.
 - `docs/adr/`: decisions; flag anything that contradicts them.
 - `docs/content-catalogue.md`: what the reference photos contain, the metal data, and what still needs translating.
+- `docs/design/`: design rounds and a local snapshot of the Claude Design canvas (https://claude.ai/artifact/DQheCLtepVWoedhdQ9u1NG). Once a round is approved, it is the source of truth for layout, tokens and motion.
 
 ## Hard rules
 
