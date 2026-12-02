@@ -7,6 +7,9 @@ import { LOCALES, type Locale } from '../domain/wheel';
  */
 const uk = {
   appTitle: 'Коло Алломантії',
+  updateAvailable: 'Доступна нова версія',
+  updateApply: 'Оновити',
+  updateLater: 'Пізніше',
   wheelHint: 'Торкніться металу, щоб дізнатися більше',
   wheelLabel: 'Коло Алломантії: 16 металів у чотирьох чвертях',
   unknownSlot: 'Невідомий метал (замкнено)',
@@ -62,6 +65,9 @@ export type Strings = typeof uk;
 
 const en: Strings = {
   appTitle: 'Allomancy Wheel',
+  updateAvailable: 'A new version is ready',
+  updateApply: 'Update',
+  updateLater: 'Later',
   wheelHint: 'Tap a metal to learn more',
   wheelLabel: 'Allomancy Wheel: 16 metals in four quarters',
   unknownSlot: 'Unknown metal (locked)',

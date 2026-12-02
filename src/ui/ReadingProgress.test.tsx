@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { renderApp } from '../test/render';
+import { setViewportWidth } from '../test/viewport';
 
 const wheel = () => within(screen.getByRole('group', { name: /Коло Алломантії: 16/ }));
 const veiledSegments = () => wheel().queryAllByRole('button', { name: /^Сховано в імлі/ });
@@ -87,6 +88,15 @@ describe('Hidden facts in the Metal detail', () => {
     renderApp();
     expect(wheel().queryByRole('button', { name: /^Алюміній/ })).not.toBeInTheDocument();
     expect(veiledSegments()).toHaveLength(3);
+  });
+
+  it('veils the Hemalurgy card on wide screens too', async () => {
+    setViewportWidth(1280);
+    const { user } = renderApp({ route: '/metal/steel', readingProgress: 2 });
+    const card = screen.getByRole('article', { name: 'Гемалургія' });
+    expect(card).not.toHaveTextContent(/Відбирає/);
+    await user.click(within(card).getByRole('button', { name: 'Показати спойлер' }));
+    expect(screen.getByRole('article', { name: 'Гемалургія' })).toHaveTextContent(/Відбирає/);
   });
 
   it('veils the name of a paired Metal from a later Book', () => {
