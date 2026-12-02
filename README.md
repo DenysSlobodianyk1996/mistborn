@@ -25,6 +25,17 @@ npm run check   # type-check + lint + tests, in one command
 npm run build   # production build into dist/
 ```
 
+### Smoke tests (Playwright)
+
+```bash
+npm run e2e:install   # once: download Playwright's Chromium
+npm run e2e           # build into dist-e2e/, serve it, run every smoke test
+```
+
+`npm run e2e` runs the flows in `e2e/` against a production build (service worker included) in three projects: **desktop** (1280 px), **phone** (390 px) and **small-phone** (320 px). It covers Wheel → Segment → Metal detail → switch Arts → close, the same flow with `prefers-reduced-motion: reduce`, the Locale switch, and a reload with the network off after one visit. The Glossary flow is marked `fixme` until the Glossary screen (#13) lands. One project: `npm run e2e -- --project=phone`. Set `PW_PORT` (default 4180) to run two checkouts side by side.
+
+When a flow fails, Playwright keeps a screenshot and a trace (every step's DOM, network and console) in `test-results/`; open them with `npx playwright show-report` or `npx playwright show-trace <path>/trace.zip`. The smoke tests are not part of `npm run check`.
+
 ### PWA and GitHub Pages
 
 The build is an installable PWA: a Workbox service worker precaches every built asset (fonts included), so after one online visit the app works with the network off. When a new version is deployed, the app shows an update prompt; nothing reloads until the reader taps **Update**.
