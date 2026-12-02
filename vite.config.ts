@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
-import { DEFAULT_LOCALE, type Locale } from './src/domain/wheel.ts';
+import { DEFAULT_LOCALE, LOCALES } from './src/domain/wheel.ts';
 import { ICONS, manifestFile, manifestFor } from './src/pwa/manifest.ts';
 
 // Base path: `./` keeps the build portable (Capacitor, any static host).
@@ -12,7 +12,7 @@ const base = process.env.BASE_PATH ?? './';
 // directory the manifest is served from.
 const scope = base.startsWith('/') ? base : './';
 
-const OTHER_LOCALES: Locale[] = (['uk', 'en'] as const).filter((l) => l !== DEFAULT_LOCALE);
+const OTHER_LOCALES = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
 
 // The PWA plugin emits the default Locale's manifest; this emits the others
 // beside it, and a 404.html copy of the page as the SPA fallback for GitHub

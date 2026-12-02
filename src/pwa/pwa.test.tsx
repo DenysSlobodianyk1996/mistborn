@@ -1,8 +1,6 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { LocaleContext } from '../i18n';
 import { renderApp } from '../test/render';
-import { ManifestLink } from './ManifestLink';
 import { dismissUpdate, offerUpdate } from './updates';
 
 afterEach(() => {
@@ -48,17 +46,14 @@ describe('install manifest link', () => {
     );
   });
 
-  it('follows the Locale, reusing the link the build put in the page', () => {
+  it('follows the Locale switch, reusing the link the build put in the page', async () => {
     const built = document.createElement('link');
     built.rel = 'manifest';
     built.href = 'manifest.uk.webmanifest';
     document.head.append(built);
+    const { user } = renderApp();
 
-    render(
-      <LocaleContext.Provider value="en">
-        <ManifestLink />
-      </LocaleContext.Provider>,
-    );
+    await user.click(screen.getByRole('button', { name: 'EN' }));
 
     const links = document.head.querySelectorAll('link[rel="manifest"]');
     expect(links).toHaveLength(1);
