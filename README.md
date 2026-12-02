@@ -12,7 +12,18 @@ Planned as a web app, an installable PWA and an Android app (Capacitor).
 
 ## Status
 
-🛠️ **Ready to build.** Design round 1 (Ash & Mist) is approved, and implementation is split into [tickets #5–#16](https://github.com/DenysSlobodianyk1996/mistborn/issues/1). Nothing is implemented yet.
+🛠️ **In progress.** Design round 1 (Ash & Mist) is approved, and implementation is split into [tickets #5–#16](https://github.com/DenysSlobodianyk1996/mistborn/issues/1). The walking skeleton (#5) renders the Wheel from content.
+
+## Develop
+
+Node 24+.
+
+```bash
+npm install
+npm run dev     # the app at http://localhost:5173
+npm run check   # type-check + lint + tests, in one command
+npm run build   # production build into dist/
+```
 
 | Doc | What |
 |---|---|

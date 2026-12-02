@@ -1,0 +1,93 @@
+/* The Wheel. Values follow docs/design/ash-and-mist/Wheel.dc.html. */
+.wheel {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  font-family: var(--font-text);
+}
+
+.wheel__rim {
+  fill: none;
+  stroke: var(--line-faint);
+  stroke-width: 0.5;
+}
+.wheel__rim--dotted {
+  stroke: #20262e;
+  stroke-width: 0.4;
+  stroke-dasharray: 0.6 2.4;
+}
+
+.wheel__quarter {
+  fill: var(--accent);
+  font-size: 4.6px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.wheel__hub circle { fill: none; stroke: var(--mist); stroke-width: 0.5; }
+.wheel__hub circle:nth-child(1) { fill: var(--hub); stroke: var(--line); stroke-width: 0.6; }
+.wheel__hub circle:nth-child(2) { stroke-opacity: 0.35; }
+.wheel__hub circle:nth-child(3) { stroke-opacity: 0.55; }
+.wheel__hub circle:nth-child(4) { fill: var(--mist); fill-opacity: 0.8; stroke: none; }
+
+/* Segment */
+.segment {
+  cursor: pointer;
+  outline: none;
+}
+.segment__shape {
+  fill: var(--accent);
+  fill-opacity: 0.13;
+  stroke: var(--line);
+  stroke-width: 0.6;
+  transition: fill-opacity 120ms ease, stroke 120ms ease;
+}
+.segment[data-ring='internal'] .segment__shape { fill-opacity: 0.08; }
+
+/* Roundel: filled for Internal, hollow ring for External */
+.segment__roundel { fill: var(--ground); stroke: var(--accent); stroke-width: 0.8; }
+.segment[data-ring='internal'] .segment__roundel { fill: var(--accent); fill-opacity: 0.92; stroke: none; }
+
+.segment__symbol {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.segment[data-ring='internal'] .segment__symbol { stroke: var(--ground); }
+
+.segment__label {
+  fill: var(--text);
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+/* Unknown slot: locked, unnamed */
+.segment[data-kind='unknown'] { cursor: not-allowed; }
+.segment[data-kind='unknown'] .segment__shape {
+  fill: var(--mist);
+  fill-opacity: 0.02;
+  stroke: var(--line);
+  stroke-width: 0.5;
+  stroke-dasharray: 1.4 1.6;
+}
+.segment[data-kind='unknown'] .segment__roundel {
+  fill: none;
+  stroke: var(--text-locked);
+  stroke-width: 0.5;
+  stroke-dasharray: 0.8 0.9;
+}
+.segment[data-kind='unknown'] .segment__symbol { stroke: var(--text-locked); }
+.segment[data-kind='unknown'] .segment__label { fill: var(--text-locked); }
+
+/* Hover and keyboard focus */
+.segment:not([data-kind='unknown']):hover .segment__shape { fill-opacity: 0.24; }
+.segment:focus-visible .segment__shape {
+  stroke: var(--text);
+  stroke-width: 1.1;
+}
