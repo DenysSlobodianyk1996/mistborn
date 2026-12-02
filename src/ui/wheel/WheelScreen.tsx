@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router';
 import { useStrings } from '../../i18n';
+import { useLayout } from '../layout/useLayout';
 import { LocaleSwitch } from '../shell/LocaleSwitch';
 import { Wheel } from './Wheel';
 
@@ -7,6 +8,7 @@ import { Wheel } from './Wheel';
 export function WheelScreen() {
   const t = useStrings();
   const navigate = useNavigate();
+  const layout = useLayout();
   return (
     <section className="screen">
       <header className="screen__header screen__header--with-actions">
@@ -14,7 +16,8 @@ export function WheelScreen() {
           <h1 className="screen__title">{t.appTitle}</h1>
           <p className="screen__subtitle">{t.wheelHint}</p>
         </div>
-        <LocaleSwitch />
+        {/* On wide screens the Locale switch lives in the top header. */}
+        {layout === 'phone' && <LocaleSwitch />}
       </header>
 
       <div className="wheel-screen__wheel">

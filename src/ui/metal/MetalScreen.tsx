@@ -4,13 +4,16 @@ import { getMetal, type MetalDetail } from '../../content';
 import { SYMBOL_GRID, symbolFor } from '../../design/symbols';
 import { ARTS, type Art } from '../../domain/wheel';
 import { useLocale, useStrings } from '../../i18n';
+import { useLayout, type Layout } from '../layout/useLayout';
 import { rotationToFace } from '../../wheel-geometry';
 import { Wheel } from '../wheel/Wheel';
 import './metal.css';
 
 /**
- * The Metal detail screen (design: Detail.dc.html, phone layout): the Wheel
- * turned so the selected Segment faces down, and the detail sheet below.
+ * The Metal detail screen. Phone (Detail.dc.html): the Wheel turned so the
+ * selected Segment faces down, the detail sheet below, Arts as tabs. Wide
+ * (Desktop.dc.html): Wheel and detail side by side, the Segment faces right,
+ * Arts as cards. The chosen Art tab survives a resize across the breakpoint.
  * Deep link: `/metal/:id`; anything that is not a Metal goes back to the Wheel.
  */
 export function MetalScreen() {
@@ -18,6 +21,8 @@ export function MetalScreen() {
   const locale = useLocale();
   const t = useStrings();
   const navigate = useNavigate();
+  const layout = useLayout();
+  const face = layout === 'wide' ? 'right' : 'down';
   const [art, setArt] = useState<Art>('allomancy');
   const metal = getMetal(id, locale);
 
@@ -47,24 +52,28 @@ export function MetalScreen() {
         </div>
       </header>
 
-      <div className="metal-screen__wheel">
-        <div className="metal-screen__wheel-inner">
-          <Wheel rotation={rotationToFace(metal, 'down')} selectedId={metal.id} onSelect={go} />
+      <div className="metal-screen__body">
+        <div className="metal-screen__wheel" data-face={face}>
+          <div className="metal-screen__wheel-inner">
+            <Wheel rotation={rotationToFace(metal, face)} selectedId={metal.id} onSelect={go} />
+          </div>
         </div>
-      </div>
 
-      <MetalSheet metal={metal} art={art} onArt={setArt} onPair={() => go(metal.pair.id)} />
+        <MetalSheet metal={metal} layout={layout} art={art} onArt={setArt} onPair={() => go(metal.pair.id)} />
+      </div>
     </section>
   );
 }
 
 function MetalSheet({
   metal: m,
+  layout,
   art,
   onArt,
   onPair,
 }: {
   metal: MetalDetail;
+  layout: Layout;
   art: Art;
   onArt: (art: Art) => void;
   onPair: () => void;
@@ -113,38 +122,55 @@ function MetalSheet({
         <li className="metal-sheet__badge">{m.polarityName}</li>
       </ul>
 
-      <div role="tablist" aria-label={t.artsLabel} className="metal-sheet__tabs">
-        {m.arts.map((a) => (
-          <button
-            key={a.art}
-            id={tabId(a.art)}
-            type="button"
-            role="tab"
-            aria-selected={a.art === art}
-            aria-controls={panelId}
-            tabIndex={a.art === art ? 0 : -1}
-            className="metal-sheet__tab"
-            onClick={() => onArt(a.art)}
-            onKeyDown={onTabKey}
-          >
-            {a.name}
-          </button>
-        ))}
-      </div>
-
-      <div role="tabpanel" id={panelId} aria-labelledby={tabId(art)} className="metal-sheet__panel">
-        {current.summary ? (
-          <p className="metal-sheet__body">{current.summary}</p>
-        ) : (
-          <p className="metal-sheet__body metal-sheet__body--unknown">{t.notRevealed}</p>
-        )}
-        {example && (
-          <div className="metal-sheet__example">
-            <span className="metal-sheet__example-book">{t.inBook} {example.firstBook}</span>
-            {example.text}
+      {layout === 'wide' ? (
+        <>
+          <div className="metal-sheet__cards">
+            {m.arts.map((a) => (
+              <article key={a.art} className="metal-sheet__card" aria-labelledby={`${uid}-card-${a.art}`}>
+                <h2 id={`${uid}-card-${a.art}`} className="metal-sheet__card-title">
+                  {a.name}
+                </h2>
+                {a.summary ? (
+                  <p className="metal-sheet__card-body">{a.summary}</p>
+                ) : (
+                  <p className="metal-sheet__card-body metal-sheet__body--unknown">{t.notRevealed}</p>
+                )}
+              </article>
+            ))}
           </div>
-        )}
-      </div>
+          {m.example && <Example example={m.example} />}
+        </>
+      ) : (
+        <>
+          <div role="tablist" aria-label={t.artsLabel} className="metal-sheet__tabs">
+            {m.arts.map((a) => (
+              <button
+                key={a.art}
+                id={tabId(a.art)}
+                type="button"
+                role="tab"
+                aria-selected={a.art === art}
+                aria-controls={panelId}
+                tabIndex={a.art === art ? 0 : -1}
+                className="metal-sheet__tab"
+                onClick={() => onArt(a.art)}
+                onKeyDown={onTabKey}
+              >
+                {a.name}
+              </button>
+            ))}
+          </div>
+
+          <div role="tabpanel" id={panelId} aria-labelledby={tabId(art)} className="metal-sheet__panel">
+            {current.summary ? (
+              <p className="metal-sheet__body">{current.summary}</p>
+            ) : (
+              <p className="metal-sheet__body metal-sheet__body--unknown">{t.notRevealed}</p>
+            )}
+            {example && <Example example={example} />}
+          </div>
+        </>
+      )}
 
       <button type="button" className="metal-sheet__pair" onClick={onPair}>
         <span>
@@ -155,5 +181,17 @@ function MetalSheet({
         </svg>
       </button>
     </section>
+  );
+}
+
+function Example({ example }: { example: NonNullable<MetalDetail['example']> }) {
+  const t = useStrings();
+  return (
+    <div className="metal-sheet__example">
+      <span className="metal-sheet__example-book">
+        {t.inBook} {example.firstBook}
+      </span>
+      {example.text}
+    </div>
   );
 }
