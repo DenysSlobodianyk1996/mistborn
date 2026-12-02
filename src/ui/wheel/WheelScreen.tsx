@@ -1,7 +1,9 @@
-import { Link, useNavigate } from 'react-router';
+import { useRef } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { useStrings } from '../../i18n';
 import { useSpoilers } from '../../settings';
 import { useLayout } from '../layout/useLayout';
+import { openState, readReturnState } from '../motion/navigation';
 import { LocaleSwitch } from '../shell/LocaleSwitch';
 import { Wheel } from './Wheel';
 
@@ -10,6 +12,10 @@ export function WheelScreen() {
   const t = useStrings();
   const navigate = useNavigate();
   const layout = useLayout();
+  const location = useLocation();
+  const wheelRef = useRef<HTMLDivElement>(null);
+  // Back from a Metal detail: focus returns to its Segment.
+  const focusId = readReturnState(location.state)?.focusId;
   const { readingProgress } = useSpoilers();
   const progressLabel = { 1: t.progressChip1, 2: t.progressChip2, 3: t.progressChip3 }[readingProgress];
   return (
@@ -33,8 +39,11 @@ export function WheelScreen() {
         </Link>
       </div>
 
-      <div className="wheel-screen__wheel">
-        <Wheel onSelect={(id) => void navigate(`/metal/${id}`)} />
+            <div className="wheel-screen__wheel" ref={wheelRef}>
+        <Wheel
+          focusId={focusId}
+          onSelect={(id) => void navigate(`/metal/${id}`, { state: openState(wheelRef.current) })}
+        />
       </div>
 
       <section className="legend" aria-label={t.legendLabel}>

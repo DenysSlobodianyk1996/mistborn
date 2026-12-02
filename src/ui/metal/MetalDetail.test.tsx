@@ -102,7 +102,8 @@ describe('Metal detail', () => {
   it('returns to the Wheel', async () => {
     const { user } = renderApp({ route: '/metal/steel' });
     await user.click(within(screen.getByRole('main')).getByRole('link', { name: 'Коло' }));
-    expect(screen.getByRole('heading', { level: 1, name: 'Коло Алломантії' })).toBeInTheDocument();
+    // After the Return animation (~600 ms, see SegmentAnimation.test.tsx).
+    expect(await screen.findByRole('heading', { level: 1, name: 'Коло Алломантії' }, { timeout: 2000 })).toBeInTheDocument();
   });
 
   it('reads in English after switching the Locale', async () => {

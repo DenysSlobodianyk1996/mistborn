@@ -24,6 +24,8 @@ let viewport: { width: number; queries: Set<FakeQuery> } | null = null;
 function matches(query: string, width: number): boolean {
   const min = /min-width:\s*(\d+)px/.exec(query);
   const max = /max-width:\s*(\d+)px/.exec(query);
+  // Only width queries are emulated; anything else (e.g. prefers-reduced-motion) does not match.
+  if (!min && !max) return false;
   return (!min || width >= Number(min[1])) && (!max || width <= Number(max[1]));
 }
 

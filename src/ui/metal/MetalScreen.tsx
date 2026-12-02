@@ -1,4 +1,4 @@
-import { useId, useState, type KeyboardEvent } from 'react';
+import { useId, useState, type CSSProperties, type KeyboardEvent, type Ref } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { getMetal, type MetalArt, type MetalDetail } from '../../content';
 import { SYMBOL_GRID, symbolFor } from '../../design/symbols';
@@ -6,6 +6,7 @@ import { ARTS, type Art } from '../../domain/wheel';
 import { useLocale, useStrings } from '../../i18n';
 import { useSpoilers } from '../../settings';
 import { rotationToFace } from '../../wheel-geometry';
+import { useSegmentTransition } from '../motion/useSegmentTransition';
 import { useLayout, type Layout } from '../layout/useLayout';
 import { InlineVeil, Veil } from '../spoilers/Veil';
 import { Wheel } from '../wheel/Wheel';
@@ -28,14 +29,18 @@ export function MetalScreen() {
   const [art, setArt] = useState<Art>('allomancy');
   const { readingProgress, revealed } = useSpoilers();
   const metal = getMetal(id, locale, readingProgress, revealed);
+  const { turn, close, headingRef, headRef, wheelRef, screenProps } = useSegmentTransition({
+    id,
+    rotation: metal ? rotationToFace(metal, face) : 0,
+  });
 
   if (!metal) return <Navigate to="/" replace />;
   const go = (to: string) => void navigate(`/metal/${to}`);
 
   return (
-    <section className="metal-screen">
+    <section className="metal-screen" {...screenProps}>
       <header className="metal-screen__bar">
-        <Link to="/" className="metal-screen__back">
+        <Link to="/" className="metal-screen__back" onClick={close}>
           <svg viewBox="0 0 24 24" aria-hidden="true" className="metal-screen__icon">
             <path d="M15 5 L8 12 L15 19" />
           </svg>
@@ -58,11 +63,21 @@ export function MetalScreen() {
       <div className="metal-screen__body">
         <div className="metal-screen__wheel" data-face={face}>
           <div className="metal-screen__wheel-inner">
-            <Wheel rotation={rotationToFace(metal, face)} selectedId={metal.id} onSelect={go} />
+            <div className="metal-screen__wheel-flip" ref={wheelRef}>
+              <Wheel rotation={turn} selectedId={metal.id} onSelect={go} />
+            </div>
           </div>
         </div>
 
-        <MetalSheet metal={metal} layout={layout} art={art} onArt={setArt} onPair={() => go(metal.pair.id)} />
+        <MetalSheet
+          metal={metal}
+          headingRef={headingRef}
+          headRef={headRef}
+          layout={layout}
+          art={art}
+          onArt={setArt}
+          onPair={() => go(metal.pair.id)}
+        />
       </div>
     </section>
   );
@@ -70,12 +85,16 @@ export function MetalScreen() {
 
 function MetalSheet({
   metal: m,
+  headingRef,
+  headRef,
   layout,
   art,
   onArt,
   onPair,
 }: {
   metal: MetalDetail;
+  headingRef: Ref<HTMLHeadingElement>;
+  headRef: Ref<HTMLDivElement>;
   layout: Layout;
   art: Art;
   onArt: (art: Art) => void;
@@ -111,7 +130,7 @@ function MetalSheet({
       aria-label={m.name ?? t.hiddenTitle}
     >
       <div className="metal-sheet__glow" aria-hidden="true" />
-      <div className="metal-sheet__head">
+      <div className="metal-sheet__head" ref={headRef}>
         <svg className="metal-sheet__symbol" viewBox="-12 -12 24 24" aria-hidden="true">
           <circle r={10.5} className={inner ? 'metal-sheet__roundel metal-sheet__roundel--filled' : 'metal-sheet__roundel'} />
           {!m.veiled && (
@@ -119,7 +138,7 @@ function MetalSheet({
           )}
         </svg>
         <div className="metal-sheet__titles">
-          <h1 className="metal-sheet__name">{m.name ?? t.hiddenTitle}</h1>
+          <h1 className="metal-sheet__name" ref={headingRef} tabIndex={-1}>{m.name ?? t.hiddenTitle}</h1>
           {!m.veiled && (
             <p className="metal-sheet__sub">
               <span lang={locale === 'uk' ? 'en' : 'uk'}>{m.otherName}</span> ·{' '}
@@ -129,7 +148,7 @@ function MetalSheet({
         </div>
       </div>
 
-      <ul className="metal-sheet__badges">
+      <ul className="metal-sheet__badges metal-sheet__reveal" style={reveal(0)}>
         <li className="metal-sheet__badge metal-sheet__badge--quarter">{m.quarterName}</li>
         <li className="metal-sheet__badge">{m.ringName}</li>
         <li className="metal-sheet__badge">{m.polarityName}</li>
@@ -141,7 +160,7 @@ function MetalSheet({
         </div>
       ) : layout === 'wide' ? (
         <>
-          <div className="metal-sheet__cards">
+          <div className="metal-sheet__cards metal-sheet__reveal" style={reveal(1)}>
             {m.arts.map((a) => (
               <article key={a.art} className="metal-sheet__card" aria-labelledby={`${uid}-card-${a.art}`}>
                 <h2 id={`${uid}-card-${a.art}`} className="metal-sheet__card-title">
@@ -155,7 +174,7 @@ function MetalSheet({
         </>
       ) : (
         <>
-          <div role="tablist" aria-label={t.artsLabel} className="metal-sheet__tabs">
+          <div role="tablist" aria-label={t.artsLabel} className="metal-sheet__tabs metal-sheet__reveal" style={reveal(1)}>
             {m.arts.map((a) => (
               <button
                 key={a.art}
@@ -174,14 +193,14 @@ function MetalSheet({
             ))}
           </div>
 
-          <div role="tabpanel" id={panelId} aria-labelledby={tabId(art)} className="metal-sheet__panel">
+          <div role="tabpanel" id={panelId} aria-labelledby={tabId(art)} className="metal-sheet__panel metal-sheet__reveal" style={reveal(2)}>
             <ArtBody art={current} className="metal-sheet__body" />
             {example && !current.hidden && <Example example={example} />}
           </div>
         </>
       )}
 
-      <button type="button" className="metal-sheet__pair" onClick={onPair}>
+      <button type="button" className="metal-sheet__pair metal-sheet__reveal" style={reveal(3)} onClick={onPair}>
         <span>
           {t.pairLabel}: <strong>{m.pair.name ?? t.hiddenTitle}</strong> — {m.pair.polarityName}
         </span>
@@ -213,3 +232,6 @@ function Example({ example }: { example: NonNullable<MetalDetail['example']> }) 
     </div>
   );
 }
+
+/** Mist reveal stagger: the n-th line of the detail body (see metal.css). */
+const reveal = (n: number) => ({ '--reveal-index': n }) as CSSProperties;
