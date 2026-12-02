@@ -1,4 +1,5 @@
 import { useStrings } from '../../i18n';
+import { LocaleSwitch } from '../shell/LocaleSwitch';
 import { Wheel } from './Wheel';
 
 /** The Wheel screen (design: Main.dc.html). */
@@ -6,9 +7,12 @@ export function WheelScreen() {
   const t = useStrings();
   return (
     <section className="screen">
-      <header className="screen__header">
-        <h1 className="screen__title">{t.appTitle}</h1>
-        <p className="screen__subtitle">{t.wheelHint}</p>
+      <header className="screen__header screen__header--with-actions">
+        <div className="screen__heading">
+          <h1 className="screen__title">{t.appTitle}</h1>
+          <p className="screen__subtitle">{t.wheelHint}</p>
+        </div>
+        <LocaleSwitch />
       </header>
 
       <div className="wheel-screen__wheel">
