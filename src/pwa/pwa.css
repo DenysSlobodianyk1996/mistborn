@@ -1,0 +1,39 @@
+/* Update prompt: sits above the bottom navigation (.nav, z-index 10). */
+.update {
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 536px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 10px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 14px;
+  z-index: 11;
+}
+.update__text { flex: 1; }
+.update__button {
+  min-height: 44px; /* touch target (#12) */
+  padding: 0 14px;
+  border: 1px solid var(--mist);
+  border-radius: var(--radius-pill);
+  background: var(--mist);
+  color: var(--ground);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.update__button--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+.update__button:focus-visible { outline: 2px solid var(--mist-light); outline-offset: 2px; }

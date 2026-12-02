@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router';
 import { useStrings } from '../../i18n';
+import { Pwa } from '../../pwa/Pwa';
 import { useLayout } from '../layout/useLayout';
 import { LocaleSwitch } from './LocaleSwitch';
 import './shell.css';
@@ -33,6 +34,7 @@ export function AppShell() {
         <Outlet />
       </main>
       {layout === 'phone' && <Nav variant="bottom" />}
+      <Pwa />
     </div>
   );
 }

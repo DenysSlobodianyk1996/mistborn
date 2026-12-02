@@ -179,6 +179,8 @@ body { overflow-x: hidden; }
 
 .shell[data-layout='wide'] { max-width: 1280px; }
 .shell[data-layout='wide'] .shell__main { padding-bottom: 48px; }
+/* No bottom nav on wide screens: the PWA update prompt drops to the edge. */
+.shell[data-layout='wide'] .update { bottom: 24px; }
 
 .topbar {
   position: relative;
