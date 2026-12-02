@@ -1,6 +1,6 @@
 import type { Art, Book, GlossaryCategory, Localized, Polarity, Quarter, Ring } from '../../domain/wheel';
 
-/** Names of the three Arts. UA «Гемалургія» is provisional (not in the UA Book 2). */
+/** Names of the three Arts. UA «Гемалургія» is a translator's choice (not in the UA Book 2; final per #6). */
 export const ART_NAMES: Record<Art, Localized> = {
   allomancy: { uk: 'Алломантія', en: 'Allomancy' },
   feruchemy: { uk: 'Ферухімія', en: 'Feruchemy' },
@@ -12,7 +12,7 @@ export const QUARTER_NAMES: Record<Quarter, Localized> = {
   physical: { uk: 'Фізичні', en: 'Physical' },
   mental: { uk: 'Ментальні', en: 'Mental' },
   temporal: { uk: 'Часові', en: 'Temporal' },
-  // Provisional UA term, not attested in the UA Source edition (see #6).
+  // Translator's choice, not in the UA Source edition (final per #6).
   enhancement: { uk: 'Підсилювальні', en: 'Enhancement' },
 };
 
