@@ -21,7 +21,6 @@ const uk = {
   navWheel: 'Коло',
   navGlossary: 'Словник',
   navSettings: 'Налаштування',
-  comingSoon: 'Цей розділ ще в роботі.',
   localeLabel: 'Мова',
   backToWheel: 'Коло',
   prevMetal: 'Попередній метал',
@@ -59,6 +58,17 @@ const uk = {
   aboutOwnWords:
     'Усі тексти переказано власними словами; Коло й символи металів намальовано заново. Жодних сканів книжок.',
   aboutBooksTitle: 'Книги трилогії',
+  glossarySearchLabel: 'Пошук у словнику',
+  glossarySearchPlaceholder: 'Пошук: імена, місця, терміни',
+  groupingLabel: 'Групування',
+  groupingCategory: 'Категорії',
+  groupingBook: 'Книга',
+  groupingLetter: 'А–Я',
+  glossaryEmpty: 'Нічого не знайдено в імлі.',
+  glossaryAliases: 'Також:',
+  glossarySeeAlso: 'Дивіться також:',
+  glossaryOnWheel: 'Показати на Колі',
+  bookBadge: 'КН.',
 };
 
 export type Strings = typeof uk;
@@ -79,7 +89,6 @@ const en: Strings = {
   navWheel: 'Wheel',
   navGlossary: 'Glossary',
   navSettings: 'Settings',
-  comingSoon: 'This section is on its way.',
   localeLabel: 'Language',
   backToWheel: 'Wheel',
   prevMetal: 'Previous metal',
@@ -116,6 +125,17 @@ const en: Strings = {
   aboutSourceEn: 'The Hero of Ages, Gollancz, London, 2010.',
   aboutOwnWords: 'All text is retold in our own words; the Wheel and metal symbols are our own drawings. No book scans.',
   aboutBooksTitle: 'Books of the trilogy',
+  glossarySearchLabel: 'Search the glossary',
+  glossarySearchPlaceholder: 'Search: names, places, terms',
+  groupingLabel: 'Grouping',
+  groupingCategory: 'Categories',
+  groupingBook: 'Book',
+  groupingLetter: 'A–Z',
+  glossaryEmpty: 'Nothing found in the mist.',
+  glossaryAliases: 'Also:',
+  glossarySeeAlso: 'See also:',
+  glossaryOnWheel: 'Show on the Wheel',
+  bookBadge: 'BK.',
 };
 
 export const STRINGS = { uk, en } satisfies Record<Locale, Strings>;
