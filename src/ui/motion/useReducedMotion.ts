@@ -1,0 +1,18 @@
+import { useSyncExternalStore } from 'react';
+
+const QUERY = '(prefers-reduced-motion: reduce)';
+
+function mediaQuery(): MediaQueryList | null {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia(QUERY) : null;
+}
+
+function subscribe(onChange: () => void) {
+  const mq = mediaQuery();
+  mq?.addEventListener('change', onChange);
+  return () => mq?.removeEventListener('change', onChange);
+}
+
+/** True when the OS asks for reduced motion; follows changes live. */
+export function useReducedMotion(): boolean {
+  return useSyncExternalStore(subscribe, () => mediaQuery()?.matches ?? false, () => false);
+}
