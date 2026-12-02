@@ -4,5 +4,6 @@
  */
 export { checkContent } from './check';
 export { SEGMENT_RECORDS } from './data/segments';
-export type { MetalRecord, SegmentRecord, UnknownSlotRecord } from './types';
+export { getMetal, type MetalArt, type MetalDetail } from './metal';
+export type { Example, Fact, MetalRecord, SegmentRecord, UnknownSlotRecord } from './types';
 export { getWheel, type Wheel, type WheelQuarter, type WheelSegment } from './wheel';

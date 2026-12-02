@@ -37,7 +37,7 @@ Photos live locally in `docs/reference/{en,ua}/` and `docs/copyrights/` and are 
 |---|---|---|
 | `…184575.jpg` | ~830–831 | **«Таблиця алломантичних металів»**: a large illustrated wheel with three labelled quarters (ФІЗИЧНІ, МЕНТАЛЬНІ, ЧАСОВІ), each split into Внутрішні / Зовнішні rings, with the fourth quarter cut away. Plus a table of 12 metals × Алломантична / Ферухімічна сила. Footnote: italic = external, bold = "pushing". **Main UA source and the layout reference for the wheel.** |
 | `…184574.jpg` | 832–833 | «Словничок алломантичних термінів»: Алюміній, Атій, Бронза, Гамівник, Громило, Димник, Залізо, З-імли-народжений, Золото, Латунь, Малатій… |
-| `…184573.jpg` | 834 | (cont.): Мідь, Монетостріл, Олово, Олововокий, Підбурювач, П'ютер, П'ютеромʼяз, Смикач, Сталь, Шукач, Цинк |
+| `…184573.jpg` | 834 | (cont.): Мідь, Монетостріл, Олово, Оловоокий, Підбурювач, П'ютер, П'ютеромʼяз, Смикач, Сталь, Шукач, Цинк |
 
 ### Copyright pages (`docs/copyrights/`)
 
@@ -56,7 +56,7 @@ Axes: **Quarter** (Physical / Mental / Temporal / Enhancement), **Direction** (I
 |---|----|----|---------|------|------|-----------|--------------------|--------------------|-----------------|
 | 1 | Iron | Залізо | Physical | External | Pull | pulls nearby metal | weight | human strength | Lurcher / Смикач |
 | 2 | Steel | Сталь | Physical | External | Push | pushes nearby metal | physical speed | Allomantic physical powers | Coinshot / Монетостріл |
-| 3 | Tin | Олово | Physical | Internal | Pull | enhances senses | senses | human senses | Tineye / Олововокий |
+| 3 | Tin | Олово | Physical | Internal | Pull | enhances senses | senses | human senses | Tineye / Оловоокий |
 | 4 | Pewter | П'ютер | Physical | Internal | Push | enhances physical abilities | strength | Feruchemical physical powers | Thug, Pewterarm / Громило, П'ютеромʼяз |
 | 5 | Zinc | Цинк | Mental | External | Pull | riots (inflames) emotions | mental speed | human emotional fortitude | Rioter / Підбурювач |
 | 6 | Brass | Латунь | Mental | External | Push | soothes (dampens) emotions | warmth | Feruchemical mental attributes | Soother / Гамівник |
@@ -98,16 +98,16 @@ Grouped by the app's **Glossary category** (see `GLOSSARY.md`):
 
 ### UA «Словничок алломантичних термінів» (pp. 832–834): about 25 entries
 
-Allomancy terms only: the 12 metals plus the Misting names (Гамівник, Громило, Димник, Монетостріл, Олововокий, Підбурювач, П'ютеромʼяз, Смикач, Шукач), З-імли-народжений, імлистий (Misting). It also gives canon UA names: Пан Всевладар (Lord Ruler), Вен (Vin), Кельсі (Kelsier), Луґадель (Luthadel), Гатсінські провалля (Pits of Hathsin), «штовхальний» / «притягальний» (push/pull), Фізичні / Ментальні / Часові, Внутрішні / Зовнішні.
+Allomancy terms only: the 12 metals plus the Misting names (Гамівник, Громило, Димник, Монетостріл, Оловоокий, Підбурювач, П'ютеромʼяз, Смикач, Шукач), З-імли-народжений, імлистий (Misting). It also gives canon UA names: Пан Всевладар (Lord Ruler), Вен (Vin), Кельсі (Kelsier), Луґадель (Luthadel), Гатсінські провалля (Pits of Hathsin), «штовхальний» / «притягальний» (push/pull), Фізичні / Ментальні / Часові, Внутрішні / Зовнішні.
 
 ## Reuse vs. translate
 
 | Item | EN | UA | Action |
 |---|---|---|---|
-| Metal names, quarter/direction/polarity | ✅ chart | ✅ table (12/14) | Reuse as facts. Duralumin UA name: **translate later** (verify against UA *Hero of Ages* if published). |
+| Metal names, quarter/direction/polarity | ✅ chart | ✅ table (12/14) | Reuse as facts. Duralumin UA name: **translate later** (verify against UA *Герой Віків*). |
 | Allomantic power (1 line) | ✅ | ✅ | Rewrite in own words, both languages |
 | Feruchemical power | ✅ | ✅ | Rewrite in own words, both languages |
-| Hemalurgic power | ✅ | ❌ not in UA Book 2 | **Translate later**; the UA term for Hemalurgy itself is TBD (likely «гемалургія»; check the UA Book 3) |
+| Hemalurgic power | ✅ | ❌ not in UA Book 2 | **Translate later**; the UA term for Hemalurgy itself is TBD (likely «гемалургія»; check UA *Герой Віків*) |
 | Misting names | ✅ | ✅ | Reuse the names (single-word terms, used as vocabulary) |
 | Section labels (Physical/Mental/Temporal, Internal/External, Push/Pull) | ✅ | ✅ | Reuse |
 | "Enhancement" quarter label | from the trilogy text | ❌ | **Translate later** (proposal: «Підсилювальні») |
@@ -116,8 +116,18 @@ Allomancy terms only: the 12 metals plus the Misting names (Гамівник, Г
 | Wheel illustration, metal glyphs | ✅ | ✅ | ❌ **Not reused**. Draw our own SVG symbols in a similar spirit, not traced |
 | Covers | ✅ | ✅ | ❌ Not reused. Mood reference only |
 
+## Confirmed UA terms
+
+Checked by the owner against the physical UA editions ([#6](https://github.com/DenysSlobodianyk1996/mistborn/issues/6)):
+
+| Term | UA | Source |
+|---|---|---|
+| Book 1 title (*The Final Empire*) | «Остання Імперія» | owner, UA edition |
+| Book 3 title (*The Hero of Ages*) | «Герой Віків» | owner, UA edition |
+| Tineye | «Оловоокий» | owner, UA *Джерело Вознесіння*, p. 834 |
+| Pewterarm | «П'ютеромʼяз» | owner, UA *Джерело Вознесіння*, p. 834 |
+
 ## Open content questions (for content tickets, not blocking the spec)
 
-1. Duralumin, electrum and the Enhancement quarter in Ukrainian: check whether «Небо» has published *The Hero of Ages* in UA (expected «Герой віків»?) and adopt its terms.
-2. Spelling of «Олововокий»/«Оловоокий» and «П'ютеромʼяз»: re-read p. 834 at higher resolution.
-3. Do the two post-trilogy Enhancement slots show anything at all at spoiler level 3? Current decision: a locked "unknown" segment, no name.
+1. Provisional UA terms ([#6](https://github.com/DenysSlobodianyk1996/mistborn/issues/6)), still to check against the UA *Герой Віків*: Електрум, Дюралюміній, Гемалургія, Підсилювальні (the Enhancement quarter), Хранитель (Keeper), Кандра, Руїна (Ruin), Збереження (Preservation).
+2. Do the two post-trilogy Enhancement slots show anything at all at spoiler level 3? Current decision: a locked "unknown" segment, no name.

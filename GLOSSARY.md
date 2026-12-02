@@ -97,4 +97,4 @@ _Avoid_: scan, screenshot (those are the photos *of* a Source edition)
 The interface and content language: UA (default) or EN.
 _Avoid_: translation, language pack
 
-\* Not attested in the UA Source edition; provisional, see `docs/content-catalogue.md`.
+\* Not attested in the UA Source edition; provisional until checked against UA *Герой Віків* (Електрум, Дюралюміній, Гемалургія, Підсилювальні, Хранитель, Кандра, Руїна, Збереження). Confirmed so far: the UA titles «Остання Імперія» (Book 1) and «Герой Віків» (Book 3), and the spellings «Оловоокий» and «П'ютеромʼяз». See `docs/content-catalogue.md`.
