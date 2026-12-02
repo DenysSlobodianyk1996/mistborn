@@ -2,7 +2,7 @@
 
 Unofficial fan reference for Brandon Sanderson's Mistborn trilogy: a clickable Wheel of Metals plus a Glossary. Web app → PWA → Android (Capacitor).
 
-**Status:** [spec #1](https://github.com/DenysSlobodianyk1996/mistborn/issues/1) implemented on `feat/allomancy-wheel` (PR #18; tickets #5, #7–#16 done), to the approved design in `docs/design/ash-and-mist/`. Open follow-ups: #6 (provisional UA terms, needs a human) and #19 (8 missing Glossary entries, wording spot check). Key commands: `npm run check` (types, lint, unit tests), `npm run e2e` (Playwright smoke), `npm run build:pages` (GitHub Pages build); Android: `docs/android-build.md`.
+**Status:** [spec #1](https://github.com/DenysSlobodianyk1996/mistborn/issues/1) implemented on `feat/allomancy-wheel` (PR #18; tickets #5, #7–#16 done), to the approved design in `docs/design/ash-and-mist/`. UA terms are final (#6). Open follow-up: #19 (6 unverified Glossary entries, wording spot check). Key commands: `npm run check` (types, lint, unit tests), `npm run e2e` (Playwright smoke), `npm run build:pages` (GitHub Pages build); Android: `docs/android-build.md`.
 
 ## Read first
 

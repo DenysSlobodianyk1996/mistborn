@@ -16,27 +16,11 @@ const alias = (firstBook: Book, uk: string, en: string): GlossaryAlias => ({ fir
  * of them (`checkGlossary`).
  *
  * UA names: the Source edition's vocabulary where it has one (Вен, Кельсі,
- * Луґадель, Пан Всевладар, Гатсінські провалля, the Misting names). Other
- * people's names (Сейзед, Гаммонд, ТенСун) and Хранитель, Кандра, Руїна,
- * Збереження, Гемалургія are provisional until checked against the UA books (#6).
- *
- * Also provisional (#15, not in the UA Source edition; check with #6):
- * - Metals: Електрум, Дюралюміній.
- * - Magic: Алломантичні метали, Алломантичний пульс, Бронзовий пульс, Спалювати,
- *   Загасити, Залізне притягання, Притягання, Штовхання, Черпати, Підбурювати,
- *   Гамувати, Ферухімік, Сталевий Інквізитор, Імляна хвороба, Убивця імлистих.
- * - People: Аленді, Аллріанна, Белдре, Бриз/Ладріан, Камон, Сетт/Ешвезер,
- *   Кийок/Кладент, Демо, Доксон/Докс, Еленд Вентур, Фатрен, Фелт, Горадель, Гойд,
- *   Джанарл, Джастес Лекал, Кваан, Мейр, Норден, ОреСур, Пенрод, Квелліон, Рін,
- *   Рену, Шан Еларіель, Примара/Лестібурн, Страфф Вентур, Телден, Тіндвіл, Єден,
- *   Йомен, Рашек, Валетт Рену.
- * - Kandra & Terris: Покоління, Хаддек, Батьківщина, Канпаар, МеЛаан,
- *   Сховище Довіри, Синод, Татінгдвен, Світоносці.
- * - Places & World: Попелопади, Попелогори, Випалені землі, Кантон, Ченнерел,
- *   Конвентикл Серана, Глибина, Домінія, Фадрекс, Кленніум, Колоси, Кредік Шоу,
- *   Імлопривид, Нова Імперія, Облога Луґаделя, Сталеве Міністерство,
- *   Печера-сховище, Урто, Крах.
- * («Остання Імперія» and «Вознесіння» follow the confirmed UA book titles.)
+ * Луґадель, Пан Всевладар, Гатсінські провалля, the Misting names, the book
+ * titles). Every other UA name and term (Хранитель, Кандра, Руїна, Збереження,
+ * Гемалургія, Електрум, Дюралюміній, the people, places and Kandra & Terris
+ * names) is final: the owner chose the translator's judgment over waiting for
+ * the UA editions (#6, 2026-12-02). Follow the same style for new entries.
  */
 export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
   // Magic
@@ -294,7 +278,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
     definition: l(
       'Столиця Останньої Імперії: місто кузень, ткацьких майстерень, високих твердинь знаті й попелу.',
       'The Final Empire\'s capital: a city of forges, mills, noble keeps and ash.'),
-    seeAlso: ['lord-ruler', 'skaa', 'penrod', 'channerel', 'kredik-shaw', 'siege-of-luthadel'],
+    seeAlso: ['lord-ruler', 'skaa', 'penrod', 'channerel', 'kredik-shaw', 'siege-of-luthadel', 'mount-tyrian'],
   },
   {
     id: 'pits-of-hathsin', category: 'places', firstBook: 1,
@@ -914,7 +898,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
     definition: l(
       'Вулкани, що викидають попіл, від якого сіріє вся імперія.',
       'The volcanoes that spew the ash which turns the whole empire grey.'),
-    seeAlso: ['ashfalls', 'final-empire'],
+    seeAlso: ['ashfalls', 'final-empire', 'mount-tyrian'],
   },
   {
     id: 'burnlands', category: 'places', firstBook: 2,
@@ -1042,7 +1026,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
     definition: l(
       'Потаємний склад їжі й припасів, який Пан Всевладар лишив на чорний день.',
       'A hidden store of food and supplies the Lord Ruler left for a time of need.'),
-    seeAlso: ['lord-ruler', 'fadrex', 'urteau'],
+    seeAlso: ['lord-ruler', 'fadrex', 'urteau', 'satren'],
   },
   {
     id: 'urteau', category: 'places', firstBook: 2,
@@ -1067,5 +1051,21 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
       'Мить тисячу років тому, коли Пан Всевладар здобув божественну силу.',
       'The moment a thousand years ago when the Lord Ruler gained godlike power.'),
     seeAlso: ['lord-ruler', 'well-of-ascension'],
+  },
+  {
+    id: 'mount-tyrian', category: 'places', firstBook: 3,
+    title: l('Гора Тиріан', 'Mount Tyrian'),
+    definition: l(
+      'Одна з попелогір: здіймається з озера на захід від Луґаделя, а в останні дні світу вивергає ріки лави.',
+      'One of the ashmounts, rising out of a lake west of Luthadel; in the world\'s last days it sends out rivers of lava.'),
+    seeAlso: ['ashmounts', 'luthadel'],
+  },
+  {
+    id: 'satren', category: 'places', firstBook: 3,
+    title: l('Сатрен', 'Satren'),
+    definition: l(
+      'Місто Останньої Імперії, під яким Пан Всевладар сховав одну зі своїх печер-сховищ. У пізніших виданнях його звуть Статлін.',
+      'A city of the Final Empire beneath which the Lord Ruler hid one of his storage caverns. Later printings call it Statlin.'),
+    seeAlso: ['storage-cavern'],
   },
 ];

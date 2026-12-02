@@ -104,15 +104,15 @@ Allomancy terms only: the 12 metals plus the Misting names (Гамівник, Г
 
 | Item | EN | UA | Action |
 |---|---|---|---|
-| Metal names, quarter/direction/polarity | ✅ chart | ✅ table (12/14) | Reuse as facts. Duralumin UA name: **translate later** (verify against UA *Герой Віків*). |
+| Metal names, quarter/direction/polarity | ✅ chart | ✅ table (12/14) | Reuse as facts. Duralumin UA name: «Дюралюміній» (final, #6). |
 | Allomantic power (1 line) | ✅ | ✅ | Rewrite in own words, both languages |
 | Feruchemical power | ✅ | ✅ | Rewrite in own words, both languages |
-| Hemalurgic power | ✅ | ❌ not in UA Book 2 | **Translate later**; the UA term for Hemalurgy itself is TBD (likely «гемалургія»; check UA *Герой Віків*) |
+| Hemalurgic power | ✅ | ❌ not in UA Book 2 | Written in our own words; the UA term for the Art is «Гемалургія» (final, #6) |
 | Misting names | ✅ | ✅ | Reuse the names (single-word terms, used as vocabulary) |
 | Section labels (Physical/Mental/Temporal, Internal/External, Push/Pull) | ✅ | ✅ | Reuse |
-| "Enhancement" quarter label | from the trilogy text | ❌ | **Translate later** (proposal: «Підсилювальні») |
-| Glossary: magic terms | ✅ | ✅ partly | Rewrite own-words definitions; UA wording for Flare/Anchor/Burn/Extinguish/Coppercloud → **translate later** |
-| Glossary: people, places, kandra, Terris | ✅ | ❌ | **Translate later**. Use the UA edition's transliterations (Вен, Кельсі, Луґадель…); every other name needs checking against the UA books |
+| "Enhancement" quarter label | from the trilogy text | ❌ | «Підсилювальні» (final, #6) |
+| Glossary: magic terms | ✅ | ✅ partly | Rewrite own-words definitions; UA wording for Flare/Anchor/Burn/Extinguish/Coppercloud: translator's choice, final (#6) |
+| Glossary: people, places, kandra, Terris | ✅ | ❌ | Translated. The UA edition's transliterations where it has them (Вен, Кельсі, Луґадель…); every other name is the translator's choice, final (#6) |
 | Wheel illustration, metal glyphs | ✅ | ✅ | ❌ **Not reused**. Draw our own SVG symbols in a similar spirit, not traced |
 | Covers | ✅ | ✅ | ❌ Not reused. Mood reference only |
 
@@ -127,7 +127,8 @@ Checked by the owner against the physical UA editions ([#6](https://github.com/D
 | Tineye | «Оловоокий» | owner, UA *Джерело Вознесіння*, p. 834 |
 | Pewterarm | «П'ютеромʼяз» | owner, UA *Джерело Вознесіння*, p. 834 |
 
+Everything else the UA Source edition lacks is **final by owner decision 2026-12-02, translator's judgment** (#6): Електрум, Дюралюміній, Гемалургія, Підсилювальні (the Enhancement quarter), Хранитель (Keeper), Кандра, Руїна (Ruin), Збереження (Preservation), and the UA names of the Glossary's people, places, Kandra & Terris and magic terms. No UA term is provisional any more.
+
 ## Open content questions (for content tickets, not blocking the spec)
 
-1. Provisional UA terms ([#6](https://github.com/DenysSlobodianyk1996/mistborn/issues/6)), still to check against the UA *Герой Віків*: Електрум, Дюралюміній, Гемалургія, Підсилювальні (the Enhancement quarter), Хранитель (Keeper), Кандра, Руїна (Ruin), Збереження (Preservation).
-2. Do the two post-trilogy Enhancement slots show anything at all at spoiler level 3? Current decision: a locked "unknown" segment, no name.
+1. Do the two post-trilogy Enhancement slots show anything at all at spoiler level 3? Current decision: a locked "unknown" segment, no name.

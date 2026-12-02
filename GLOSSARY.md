@@ -11,7 +11,7 @@ The circular chart of all **Segments**, arranged by **Quarter**, **Ring** and **
 _Avoid_: circle, chart, table, lemmatic/aromatic circle
 
 **Quarter** (UA: Чверть):
-One of the four groups of four Metals: Physical, Mental, Temporal, Enhancement (UA: Фізичні, Ментальні, Часові, Підсилювальні*).
+One of the four groups of four Metals: Physical, Mental, Temporal, Enhancement (UA: Фізичні, Ментальні, Часові, Підсилювальні).
 _Avoid_: section, sector, category, group
 
 **Ring** (UA: Кільце):
@@ -96,5 +96,3 @@ _Avoid_: scan, screenshot (those are the photos *of* a Source edition)
 **Locale**:
 The interface and content language: UA (default) or EN.
 _Avoid_: translation, language pack
-
-\* Not attested in the UA Source edition; provisional until checked against UA *Герой Віків* (Електрум, Дюралюміній, Гемалургія, Підсилювальні, Хранитель, Кандра, Руїна, Збереження). Confirmed so far: the UA titles «Остання Імперія» (Book 1) and «Герой Віків» (Book 3), and the spellings «Оловоокий» and «П'ютеромʼяз». See `docs/content-catalogue.md`.
