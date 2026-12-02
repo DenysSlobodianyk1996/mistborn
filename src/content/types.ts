@@ -1,4 +1,4 @@
-import type { Art, Book, Localized, Position } from '../domain/wheel';
+import type { Art, Book, GlossaryCategory, Localized, Position } from '../domain/wheel';
 
 /**
  * One content fact with the Book that first reveals it. `known: false` means
@@ -38,3 +38,25 @@ export interface UnknownSlotRecord extends Position {
 }
 
 export type SegmentRecord = MetalRecord | UnknownSlotRecord;
+
+/** Another name a Glossary entry is known by (Kell → Kelsier); it can be a spoiler of its own. */
+export interface GlossaryAlias {
+  firstBook: Book;
+  text: Localized;
+}
+
+/**
+ * Stored record for one Glossary entry: an own-words definition (ADR-0001) in
+ * both Locales, a Glossary category and a First book. `seeAlso` holds entry
+ * ids; `metalId` (Metal entries only) is the Segment the Wheel link opens.
+ */
+export interface GlossaryEntryRecord {
+  id: string;
+  category: GlossaryCategory;
+  firstBook: Book;
+  title: Localized;
+  definition: Localized;
+  aliases?: GlossaryAlias[];
+  seeAlso?: string[];
+  metalId?: string;
+}

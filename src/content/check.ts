@@ -1,5 +1,6 @@
-import { ARTS, BOOKS, LOCALES, POSITIONS, type Book, type Localized } from '../domain/wheel';
-import type { Fact, MetalRecord, SegmentRecord } from './types';
+import { ARTS, BOOKS, GLOSSARY_CATEGORIES, LOCALES, POSITIONS, type Book, type Localized } from '../domain/wheel';
+import { SEGMENT_RECORDS } from './data/segments';
+import type { Fact, GlossaryEntryRecord, MetalRecord, SegmentRecord } from './types';
 
 /**
  * The content check: structural and bilingual integrity of the bundled content.
@@ -81,6 +82,67 @@ function checkMetalFacts(m: MetalRecord): string[] {
   if (m.example) {
     checkBook('example', m.example.firstBook);
     checkText('example', m.example.text);
+  }
+  return problems;
+}
+
+/**
+ * The content check for Glossary entries: unique kebab-case ids, a valid
+ * Glossary category, a First book on every entry and alias (an alias never
+ * before its entry), title and definition in both Locales, `seeAlso` targets
+ * that exist, Metal entries pointing at a Metal on the Wheel (not before it),
+ * and at least one entry per Glossary category. Empty list = valid.
+ */
+export function checkGlossary(
+  entries: readonly GlossaryEntryRecord[],
+  segments: readonly SegmentRecord[] = SEGMENT_RECORDS,
+): string[] {
+  const problems: string[] = [];
+  const ids = new Set(entries.map((e) => e.id));
+  const seen = new Set<string>();
+
+  for (const e of entries) {
+    if (seen.has(e.id)) problems.push(`${e.id}: Glossary entry ids are not unique`);
+    seen.add(e.id);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.id)) problems.push(`${e.id}: id must be kebab-case`);
+    if (!GLOSSARY_CATEGORIES.includes(e.category)) problems.push(`${e.id}: unknown Glossary category ${String(e.category)}`);
+    const bookOk = BOOKS.includes(e.firstBook);
+    if (!bookOk) problems.push(`${e.id}: invalid First book ${String(e.firstBook)}`);
+
+    for (const locale of LOCALES) {
+      if (!e.title?.[locale]?.trim()) problems.push(`${e.id}: title missing in ${locale}`);
+      if (!e.definition?.[locale]?.trim()) problems.push(`${e.id}: definition missing in ${locale}`);
+    }
+
+    (e.aliases ?? []).forEach((a, n) => {
+      if (!BOOKS.includes(a.firstBook)) {
+        problems.push(`${e.id}: alias ${n + 1} has invalid First book ${String(a.firstBook)}`);
+      } else if (bookOk && a.firstBook < e.firstBook) {
+        problems.push(`${e.id}: alias ${n + 1} is revealed in Book ${a.firstBook}, before the entry (Book ${e.firstBook})`);
+      }
+      for (const locale of LOCALES) {
+        if (!a.text?.[locale]?.trim()) problems.push(`${e.id}: alias ${n + 1} missing in ${locale}`);
+      }
+    });
+
+    for (const target of e.seeAlso ?? []) {
+      if (target === e.id) problems.push(`${e.id}: seeAlso points at itself`);
+      else if (!ids.has(target)) problems.push(`${e.id}: seeAlso target ${target} does not exist`);
+    }
+
+    if (e.metalId !== undefined) {
+      const metal = segments.find((s) => s.id === e.metalId);
+      if (!metal || metal.kind !== 'metal') problems.push(`${e.id}: metalId ${e.metalId} is not a Metal on the Wheel`);
+      else if (bookOk && e.firstBook < metal.firstBook) {
+        problems.push(`${e.id}: entry is in Book ${e.firstBook}, before its Metal ${metal.id} (Book ${metal.firstBook})`);
+      }
+    } else if (e.category === 'metals') {
+      problems.push(`${e.id}: entries in the Metals category need a metalId (the Metal the Wheel link opens)`);
+    }
+  }
+
+  for (const category of GLOSSARY_CATEGORIES) {
+    if (!entries.some((e) => e.category === category)) problems.push(`Glossary category ${category} has no entries`);
   }
   return problems;
 }
