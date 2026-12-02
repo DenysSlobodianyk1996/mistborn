@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Символи металів</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1013}
+</style>
+</helmet>
+<div style="width: 1280px; height: 940px; box-sizing: border-box; padding: 40px; background: #0E1013; color: #E8E6E1; font-family: Inter, sans-serif; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 40px; line-height: 1">Символи металів</h1>
+<p style="margin: 0; max-width: 720px; font-size: 15px; line-height: 1.5; color: #B7BDC5">Власна система знаків: кожен символ показує, що метал робить. Сітка 24 × 24, лінія 1,6, круглі кінці. Внутрішні метали — у заповненому медальйоні, зовнішні — у порожньому кільці.</p>
+</div>
+<div style="display: flex; gap: 20px; font-size: 13px; color: #C3C8CF">
+<span style="display: flex; align-items: center; gap: 8px">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" style="fill: #9FB3C8"></circle></svg>Внутрішній</span>
+<span style="display: flex; align-items: center; gap: 8px">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11.2" style="fill: #0E1013; stroke: #9FB3C8; stroke-width: 1.6"></circle></svg>Зовнішній</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{quarters}}" as="q" hint-placeholder-count="4">
+<section style="display: grid; grid-template-columns: 180px repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch">
+<div style="display: flex; flex-direction: column; justify-content: center; gap: 4px; border-left: 0; padding-right: 8px">
+<span style="{{q.titleStyle}}">{{q.title}}</span>
+<span style="font-size: 13px; color: #A3A9B2">{{q.sub}}</span>
+</div>
+<sc-for list="{{q.items}}" as="m" hint-placeholder-count="4">
+<article style="display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 16px; border: 1px solid #222830; background: #13171B; min-height: 132px; box-sizing: border-box">
+<svg width="72" height="72" viewBox="-14 -14 28 28" aria-hidden="true" style="flex: 0 0 auto">
+<circle cx="0" cy="0" r="{{m.r}}" style="{{m.roundel}}"></circle>
+<path d="{{m.d}}" transform="translate(-8.4 -8.4) scale(0.7)" style="{{m.stroke}}"></path>
+</svg>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 24px; line-height: 1">{{m.uk}}</span>
+<span style="font-size: 12px; color: #A3A9B2">{{m.en}} · {{m.tag}}</span>
+<span style="font-size: 13px; line-height: 1.4; color: #C3C8CF">{{m.idea}}</span>
+</div>
+</article>
+</sc-for>
+</section>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var ICON = {
+      iron: 'M6 4v8a6 6 0 0 0 12 0V4 M10 4v8a2 2 0 0 0 4 0V4 M6 4h4 M14 4h4 M6 7h4 M14 7h4',
+      steel: 'M14 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10 M14 10v4 M2 9h5 M1 12h5 M2 15h5',
+      tin: 'M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
+      pewter: 'M12 3l8 3v6c0 5-4 8-8 9c-4-1-8-4-8-9V6z M8 14l4-4l4 4',
+      zinc: 'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6c1 1 2 2 2 4c1-2 1-5 1-8z',
+      brass: 'M3 9c2-2 4-2 6 0s4 2 6 0s4-2 6 0 M3 15c2-2 4-2 6 0s4 2 6 0s4-2 6 0',
+      copper: 'M7 18h10a4 4 0 0 0 0-8a6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z',
+      bronze: 'M5 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2 M9 8a6 6 0 0 1 0 8 M13 5a10 10 0 0 1 0 14 M17 2.5a14 14 0 0 1 0 19',
+      gold: 'M4 12a8 8 0 1 0 2.5-5.8 M4 4v4h4 M12 8v4l-2 2',
+      electrum: 'M20 12a8 8 0 1 1-2.5-5.8 M20 4v4h-4 M12 8v4l2 2',
+      atium: 'M8 5a2 2 0 1 0 0 4a2 2 0 1 0 0-4 M4 19a4 4 0 0 1 8 0 M14 5a2 2 0 0 1 0 4 M13 19a4 4 0 0 1 3.5-4 M19 5a2 2 0 0 1 0 4 M18 19a4 4 0 0 1 3-3.9',
+      malatium: 'M16 5a2 2 0 1 0 0 4a2 2 0 1 0 0-4 M12 19a4 4 0 0 1 8 0 M10 5a2 2 0 0 0 0 4 M11 19a4 4 0 0 0-3.5-4 M5 5a2 2 0 0 0 0 4 M6 19a4 4 0 0 0-3-3.9',
+      aluminum: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16 M6.5 17.5l11-11',
+      duralumin: 'M12 2v5 M12 17v5 M2 12h5 M17 12h5 M5 5l3.5 3.5 M15.5 15.5L19 19 M19 5l-3.5 3.5 M8.5 15.5L5 19 M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4'
+    };
+    var ACC = ['#8FB4E3', '#D6B36A', '#B9A6E0', '#86C7B5'];
+    var Q = [
+      ['ФІЗИЧНІ', 'на тіло й метал', [
+        ['iron', 'Залізо', 'Iron', 'out', 'pull', 'Підкова-магніт: тягне метал до себе.'],
+        ['steel', 'Сталь', 'Steel', 'out', 'push', 'Монета в польоті: метал летить геть.'],
+        ['tin', 'Олово', 'Tin', 'in', 'pull', 'Око: загострені відчуття.'],
+        ['pewter', "П'ютер", 'Pewter', 'in', 'push', 'Щит зі стрілкою вгору: сила й витривалість.']]],
+      ['МЕНТАЛЬНІ', 'на емоції й пульсації', [
+        ['zinc', 'Цинк', 'Zinc', 'out', 'pull', 'Полум’я: збурені емоції.'],
+        ['brass', 'Латунь', 'Brass', 'out', 'push', 'Тихі хвилі: загамовані емоції.'],
+        ['copper', 'Мідь', 'Copper', 'in', 'pull', 'Хмара: мідна хмара ховає пульсації.'],
+        ['bronze', 'Бронза', 'Bronze', 'in', 'push', 'Хвилі від точки: чути пульсації.']]],
+      ['ЧАСОВІ', 'на минуле й майбутнє', [
+        ['atium', 'Атій', 'Atium', 'out', 'pull', 'Тіні попереду фігури: чуже майбутнє.'],
+        ['malatium', 'Малатій', 'Malatium', 'out', 'push', 'Тіні позаду фігури: чуже минуле.'],
+        ['gold', 'Золото', 'Gold', 'in', 'pull', 'Годинник назад: власне минуле.'],
+        ['electrum', 'Електрум*', 'Electrum', 'in', 'push', 'Годинник уперед: власне майбутнє.']]],
+      ['ПІДСИЛЮВАЛЬНІ', 'на саму алломантію', [
+        ['aluminum', 'Алюміній', 'Aluminum', 'in', 'pull', 'Порожнє перекреслене коло: запаси зникають.'],
+        ['duralumin', 'Дюралюміній*', 'Duralumin', 'in', 'push', 'Спалах: наступний метал — уся сила одразу.'],
+        ['', '?', 'Unknown', 'out', 'pull', 'Невідоме в трилогії — замкнений сегмент.'],
+        ['', '?', 'Unknown', 'out', 'push', 'Невідоме в трилогії — замкнений сегмент.']]]
+    ];
+    var UNK = 'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14 M12 17.5v.01';
+    var quarters = Q.map(function (q, qi) {
+      var acc = ACC[qi];
+      return {
+        title: q[0], sub: q[1],
+        titleStyle: 'font-size: 13px; font-weight: 600; letter-spacing: 0.16em; color: ' + acc,
+        items: q[2].map(function (m) {
+          var inner = m[3] === 'in';
+          var unknown = !m[0];
+          return {
+            uk: m[1], en: m[2], idea: m[5],
+            tag: (inner ? 'внутрішній' : 'зовнішній') + ' · ' + (m[4] === 'push' ? 'штовхальний' : 'притягальний'),
+            d: unknown ? UNK : ICON[m[0]],
+            r: inner && !unknown ? 13 : 12.2,
+            roundel: unknown ? 'fill: none; stroke: #4A5563; stroke-width: 1.2; stroke-dasharray: 2 2' : (inner ? 'fill: ' + acc : 'fill: #0E1013; stroke: ' + acc + '; stroke-width: 1.6'),
+            stroke: 'fill: none; stroke: ' + (unknown ? '#8D97A3' : (inner ? '#0E1013' : acc)) + '; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round'
+          };
+        })
+      };
+    });
+    return { quarters: quarters };
+  }
+}
+</script>
+</body>
+</html>

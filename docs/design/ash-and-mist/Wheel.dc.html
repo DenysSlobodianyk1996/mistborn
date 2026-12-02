@@ -22,7 +22,7 @@ body{margin:0}
 <g transform="{{s.transform}}" style="{{s.groupStyle}}">
 <path d="{{s.d}}" style="{{s.segStyle}}"></path>
 <circle cx="{{s.gx}}" cy="{{s.gy}}" r="{{s.gr}}" style="{{s.circStyle}}"></circle>
-<path d="M -1.3 -1.9 L 1.1 0 L -1.3 1.9" transform="{{s.chevTransform}}" style="{{s.chevStyle}}"></path>
+<path d="{{s.icon}}" transform="{{s.iconTransform}}" style="{{s.iconStyle}}"></path>
 <text x="{{s.lx}}" y="{{s.ly}}" style="{{s.labelStyle}}">{{s.label}}</text>
 </g>
 </sc-for>
@@ -59,6 +59,23 @@ class Component extends DCLogic {
       ['aluminum', 3, 'in', 'pull', 'Алюміній', 'Aluminum', 2], ['duralumin', 3, 'in', 'push', 'Дюралюміній', 'Duralumin', 2],
       ['unknown-a', 3, 'out', 'pull', '?', '?', 0], ['unknown-b', 3, 'out', 'push', '?', '?', 0]
     ];
+    var ICON = {
+      iron: 'M6 4v8a6 6 0 0 0 12 0V4 M10 4v8a2 2 0 0 0 4 0V4 M6 4h4 M14 4h4 M6 7h4 M14 7h4',
+      steel: 'M14 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10 M14 10v4 M2 9h5 M1 12h5 M2 15h5',
+      tin: 'M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
+      pewter: 'M12 3l8 3v6c0 5-4 8-8 9c-4-1-8-4-8-9V6z M8 14l4-4l4 4',
+      zinc: 'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6c1 1 2 2 2 4c1-2 1-5 1-8z',
+      brass: 'M3 9c2-2 4-2 6 0s4 2 6 0s4-2 6 0 M3 15c2-2 4-2 6 0s4 2 6 0s4-2 6 0',
+      copper: 'M7 18h10a4 4 0 0 0 0-8a6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z',
+      bronze: 'M5 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2 M9 8a6 6 0 0 1 0 8 M13 5a10 10 0 0 1 0 14 M17 2.5a14 14 0 0 1 0 19',
+      gold: 'M4 12a8 8 0 1 0 2.5-5.8 M4 4v4h4 M12 8v4l-2 2',
+      electrum: 'M20 12a8 8 0 1 1-2.5-5.8 M20 4v4h-4 M12 8v4l2 2',
+      atium: 'M8 5a2 2 0 1 0 0 4a2 2 0 1 0 0-4 M4 19a4 4 0 0 1 8 0 M14 5a2 2 0 0 1 0 4 M13 19a4 4 0 0 1 3.5-4 M19 5a2 2 0 0 1 0 4 M18 19a4 4 0 0 1 3-3.9',
+      malatium: 'M16 5a2 2 0 1 0 0 4a2 2 0 1 0 0-4 M12 19a4 4 0 0 1 8 0 M10 5a2 2 0 0 0 0 4 M11 19a4 4 0 0 0-3.5-4 M5 5a2 2 0 0 0 0 4 M6 19a4 4 0 0 0-3-3.9',
+      aluminum: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16 M6.5 17.5l11-11',
+      duralumin: 'M12 2v5 M12 17v5 M2 12h5 M17 12h5 M5 5l3.5 3.5 M15.5 15.5L19 19 M19 5l-3.5 3.5 M8.5 15.5L5 19 M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4'
+    };
+    var UNK = 'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14 M12 17.5v.01';
     var R = { 'in': [22, 56], out: [58, 93] };
     var rad = function (d) { return d * Math.PI / 180; };
     var f = function (n) { return Math.round(n * 100) / 100; };
@@ -93,7 +110,7 @@ class Component extends DCLogic {
       var label = unknown ? '?' : (veiled ? '· · ·' : name);
       var arc = rad(a2 - a1) * rm;
       var fs = Math.min(inner ? 6 : 7, (arc * 0.84) / (Math.max(label.length, 3) * 0.58));
-      var gr = inner ? 3.6 : 4.4;
+      var gr = inner ? 4.6 : 5.4;
       var segStyle;
       if (unknown) segStyle = 'fill: #9FB3C8; fill-opacity: 0.02; stroke: #3B4552; stroke-width: 0.5; stroke-dasharray: 1.4 1.6';
       else if (veiled) segStyle = 'fill: #9FB3C8; fill-opacity: 0.06; stroke: #4A5563; stroke-width: 0.5; stroke-dasharray: 1.6 1.6';
@@ -103,9 +120,9 @@ class Component extends DCLogic {
       if (unknown || veiled) circStyle = 'fill: none; stroke: #8D97A3; stroke-width: 0.5; stroke-dasharray: 0.8 0.9';
       else if (inner) circStyle = 'fill: ' + acc + '; fill-opacity: 0.92; stroke: none';
       else circStyle = 'fill: #0E1013; stroke: ' + acc + '; stroke-width: 0.8';
-      var dir = m[3] === 'push' ? am : am + 180;
-      var k = gr / 3.6;
-      var chevStyle = (unknown || veiled) ? 'opacity: 0' : ('fill: none; stroke: ' + (inner ? '#0E1013' : acc) + '; stroke-width: 0.85; stroke-linecap: round; stroke-linejoin: round');
+      var k = gr * 0.056;
+      var gy = cy - (inner ? 4.8 : 5.6);
+      var iconStyle = veiled ? 'opacity: 0' : ('fill: none; stroke: ' + (unknown ? '#8D97A3' : (inner ? '#0E1013' : acc)) + '; stroke-width: ' + f(0.75 / k) + '; stroke-linecap: round; stroke-linejoin: round');
       var tx = 0, ty = 0;
       if (isSel && lift) { tx = f(lift * Math.cos(rad(am))); ty = f(lift * Math.sin(rad(am))); }
       return {
@@ -113,11 +130,12 @@ class Component extends DCLogic {
         transform: 'translate(' + tx + ' ' + ty + ')',
         groupStyle: (dim && sel && !isSel) ? 'opacity: 0.4' : 'opacity: 1',
         segStyle: segStyle,
-        gx: f(cx), gy: f(cy - (inner ? 4.2 : 5)), gr: gr,
+        gx: f(cx), gy: f(gy), gr: gr,
         circStyle: circStyle,
-        chevTransform: 'translate(' + f(cx) + ' ' + f(cy - (inner ? 4.2 : 5)) + ') rotate(' + f(dir) + ') scale(' + f(k) + ')',
-        chevStyle: chevStyle,
-        lx: f(cx), ly: f(cy + (inner ? 5.2 : 6.2)),
+        icon: unknown ? UNK : (ICON[m[0]] || UNK),
+        iconTransform: 'translate(' + f(cx - 12 * k) + ' ' + f(gy - 12 * k) + ') scale(' + f(k) + ')',
+        iconStyle: iconStyle,
+        lx: f(cx), ly: f(cy + (inner ? 6.4 : 7.6)),
         label: label,
         labelStyle: 'font-family: Inter, sans-serif; font-weight: ' + (isSel ? 600 : 500) + '; font-size: ' + f(fs) + 'px; fill: ' + ((unknown || veiled) ? '#8D97A3' : '#E8E6E1') + '; text-anchor: middle; dominant-baseline: middle'
       };
