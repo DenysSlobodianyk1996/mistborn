@@ -86,6 +86,22 @@
 .segment[data-kind='unknown'] .segment__label { fill: var(--text-locked); }
 
 /* Hover and keyboard focus */
+/* Veiled: a Metal beyond the Reading progress, in mist (design: Wheel.dc.html) */
+.segment[data-veiled] .segment__shape {
+  fill: var(--mist);
+  fill-opacity: 0.06;
+  stroke: #4a5563;
+  stroke-width: 0.5;
+  stroke-dasharray: 1.6 1.6;
+}
+.segment[data-veiled] .segment__roundel {
+  fill: none;
+  stroke: var(--text-locked);
+  stroke-width: 0.5;
+  stroke-dasharray: 0.8 0.9;
+}
+.segment[data-veiled] .segment__label { fill: var(--text-locked); }
+
 .segment:not([data-kind='unknown']):hover .segment__shape { fill-opacity: 0.24; }
 .segment:focus-visible .segment__shape {
   stroke: var(--text);
@@ -96,3 +112,27 @@
 .wheel[data-has-selection] .segment:not([data-selected]) { opacity: 0.38; }
 .segment[data-selected] .segment__shape { fill-opacity: 0.3; stroke: var(--accent); stroke-width: 1; }
 .wheel[data-has-selection] .wheel__quarter { opacity: 0.5; }
+
+/* Reading progress chip under the Wheel header (design: Main.dc.html) */
+.progress-chip { position: relative; display: flex; padding: 4px 20px 0; }
+.progress-chip__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--mist-light);
+  text-decoration: none;
+  font-size: 13px;
+}
+.progress-chip__icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

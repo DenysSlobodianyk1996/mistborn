@@ -1,11 +1,13 @@
 import { useId, useState, type KeyboardEvent } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
-import { getMetal, type MetalDetail } from '../../content';
+import { getMetal, type MetalArt, type MetalDetail } from '../../content';
 import { SYMBOL_GRID, symbolFor } from '../../design/symbols';
 import { ARTS, type Art } from '../../domain/wheel';
 import { useLocale, useStrings } from '../../i18n';
-import { useLayout, type Layout } from '../layout/useLayout';
+import { useSpoilers } from '../../settings';
 import { rotationToFace } from '../../wheel-geometry';
+import { useLayout, type Layout } from '../layout/useLayout';
+import { InlineVeil, Veil } from '../spoilers/Veil';
 import { Wheel } from '../wheel/Wheel';
 import './metal.css';
 
@@ -24,7 +26,8 @@ export function MetalScreen() {
   const layout = useLayout();
   const face = layout === 'wide' ? 'right' : 'down';
   const [art, setArt] = useState<Art>('allomancy');
-  const metal = getMetal(id, locale);
+  const { readingProgress, revealed } = useSpoilers();
+  const metal = getMetal(id, locale, readingProgress, revealed);
 
   if (!metal) return <Navigate to="/" replace />;
   const go = (to: string) => void navigate(`/metal/${to}`);
@@ -100,19 +103,29 @@ function MetalSheet({
   };
 
   return (
-    <section className="metal-sheet" data-quarter={m.quarter} data-ring={m.ring} aria-label={m.name}>
+    <section
+      className="metal-sheet"
+      data-quarter={m.quarter}
+      data-ring={m.ring}
+      data-veiled={m.veiled || undefined}
+      aria-label={m.name ?? t.hiddenTitle}
+    >
       <div className="metal-sheet__glow" aria-hidden="true" />
       <div className="metal-sheet__head">
         <svg className="metal-sheet__symbol" viewBox="-12 -12 24 24" aria-hidden="true">
           <circle r={10.5} className={inner ? 'metal-sheet__roundel metal-sheet__roundel--filled' : 'metal-sheet__roundel'} />
-          <path d={symbolFor(m.id)} transform={`translate(${-half} ${-half}) scale(${scale})`} className="metal-sheet__glyph" />
+          {!m.veiled && (
+            <path d={symbolFor(m.id)} transform={`translate(${-half} ${-half}) scale(${scale})`} className="metal-sheet__glyph" />
+          )}
         </svg>
         <div className="metal-sheet__titles">
-          <h1 className="metal-sheet__name">{m.name}</h1>
-          <p className="metal-sheet__sub">
-            <span lang={locale === 'uk' ? 'en' : 'uk'}>{m.otherName}</span> ·{' '}
-            {m.misting ?? t.mistingNotNamed}
-          </p>
+          <h1 className="metal-sheet__name">{m.name ?? t.hiddenTitle}</h1>
+          {!m.veiled && (
+            <p className="metal-sheet__sub">
+              <span lang={locale === 'uk' ? 'en' : 'uk'}>{m.otherName}</span> ·{' '}
+              {m.mistingHidden ? <InlineVeil hidden={m.mistingHidden} /> : (m.misting ?? t.mistingNotNamed)}
+            </p>
+          )}
         </div>
       </div>
 
@@ -122,7 +135,11 @@ function MetalSheet({
         <li className="metal-sheet__badge">{m.polarityName}</li>
       </ul>
 
-      {layout === 'wide' ? (
+      {m.hidden ? (
+        <div className="metal-sheet__panel">
+          <Veil hidden={m.hidden} what="metal" />
+        </div>
+      ) : layout === 'wide' ? (
         <>
           <div className="metal-sheet__cards">
             {m.arts.map((a) => (
@@ -130,11 +147,7 @@ function MetalSheet({
                 <h2 id={`${uid}-card-${a.art}`} className="metal-sheet__card-title">
                   {a.name}
                 </h2>
-                {a.summary ? (
-                  <p className="metal-sheet__card-body">{a.summary}</p>
-                ) : (
-                  <p className="metal-sheet__card-body metal-sheet__body--unknown">{t.notRevealed}</p>
-                )}
+                <ArtBody art={a} className="metal-sheet__card-body" />
               </article>
             ))}
           </div>
@@ -162,19 +175,15 @@ function MetalSheet({
           </div>
 
           <div role="tabpanel" id={panelId} aria-labelledby={tabId(art)} className="metal-sheet__panel">
-            {current.summary ? (
-              <p className="metal-sheet__body">{current.summary}</p>
-            ) : (
-              <p className="metal-sheet__body metal-sheet__body--unknown">{t.notRevealed}</p>
-            )}
-            {example && <Example example={example} />}
+            <ArtBody art={current} className="metal-sheet__body" />
+            {example && !current.hidden && <Example example={example} />}
           </div>
         </>
       )}
 
       <button type="button" className="metal-sheet__pair" onClick={onPair}>
         <span>
-          {t.pairLabel}: <strong>{m.pair.name}</strong> — {m.pair.polarityName}
+          {t.pairLabel}: <strong>{m.pair.name ?? t.hiddenTitle}</strong> — {m.pair.polarityName}
         </span>
         <svg viewBox="0 0 24 24" aria-hidden="true" className="metal-screen__icon">
           <path d="M4 9h14l-4-4M20 15H6l4 4" />
@@ -184,8 +193,17 @@ function MetalSheet({
   );
 }
 
+/** One Art's summary, "Not revealed in the trilogy", or a Hidden fact in mist. */
+function ArtBody({ art, className }: { art: MetalArt; className: string }) {
+  const t = useStrings();
+  if (art.hidden) return <Veil hidden={art.hidden} />;
+  if (art.summary) return <p className={className}>{art.summary}</p>;
+  return <p className={`${className} metal-sheet__body--unknown`}>{t.notRevealed}</p>;
+}
+
 function Example({ example }: { example: NonNullable<MetalDetail['example']> }) {
   const t = useStrings();
+  if (example.hidden) return <Veil hidden={example.hidden} />;
   return (
     <div className="metal-sheet__example">
       <span className="metal-sheet__example-book">

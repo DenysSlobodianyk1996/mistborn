@@ -1,6 +1,6 @@
 import { useStrings, type Strings } from '../../i18n';
 
-/** Stand-in for a screen a later ticket builds (Glossary #13, Settings #10). */
+/** Stand-in for a screen a later ticket builds (Glossary #13). */
 export function PlaceholderScreen({ title }: { title: keyof Strings }) {
   const t = useStrings();
   return (
