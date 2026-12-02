@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router';
+import { LocaleProvider } from '../i18n/LocaleProvider';
 import { AppShell } from './shell/AppShell';
 import { PlaceholderScreen } from './shell/PlaceholderScreen';
 import { WheelScreen } from './wheel/WheelScreen';
@@ -9,13 +10,15 @@ import { WheelScreen } from './wheel/WheelScreen';
  */
 export function App() {
   return (
-    <Routes>
-      <Route element={<AppShell />}>
-        <Route index element={<WheelScreen />} />
-        <Route path="glossary" element={<PlaceholderScreen title="navGlossary" />} />
-        <Route path="settings" element={<PlaceholderScreen title="navSettings" />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Route>
-    </Routes>
+    <LocaleProvider>
+      <Routes>
+        <Route element={<AppShell />}>
+          <Route index element={<WheelScreen />} />
+          <Route path="glossary" element={<PlaceholderScreen title="navGlossary" />} />
+          <Route path="settings" element={<PlaceholderScreen title="navSettings" />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </LocaleProvider>
   );
 }
