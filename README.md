@@ -40,6 +40,10 @@ Then publish the contents of `dist/` to the Pages branch or folder by hand: ther
 
 Each Locale has its own install manifest (`manifest.uk.webmanifest`, `manifest.en.webmanifest`), and the page links the current one. The icons in `public/` are drawn from our own Wheel mark (`src/pwa/mark.ts`); after changing it, run `npm run generate-icons` and commit the files it writes.
 
+### Android
+
+Local APK and AAB builds via Capacitor (no store, no CI): see [`docs/android-build.md`](docs/android-build.md) for prerequisites, `npm run android:apk` / `android:release:apk` / `android:release:aab`, and the `ANDROID_KEYSTORE_*` signing variables.
+
 | Doc | What |
 |---|---|
 | [Spec, issue #1](https://github.com/DenysSlobodianyk1996/mistborn/issues/1) | Problem, user stories, design phase, decisions, testing |

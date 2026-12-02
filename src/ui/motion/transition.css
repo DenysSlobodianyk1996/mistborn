@@ -1,0 +1,101 @@
+/*
+ * Segment → Metal detail (design: Motion.dc.html). The screen root carries
+ * data-phase (flare|turn|lift|travel|mist|fade|open|closing), data-motion
+ * (full|reduced) and data-reveal (hidden|mist, only when opened from the Wheel).
+ * Only transform, opacity and filter animate, so it stays on the compositor.
+ */
+
+.segment { transition: opacity 300ms ease; }
+.segment__body {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 160ms ease;
+}
+.metal-screen__wheel-flip { transform-origin: 0 0; }
+
+/* 1 · Flare: the edge burns in the Quarter's colour. */
+.metal-screen[data-phase='flare'] .segment[data-selected] .segment__shape,
+.metal-screen[data-phase='turn'] .segment[data-selected] .segment__shape {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  fill-opacity: 0.45;
+  filter: drop-shadow(0 0 2.5px var(--accent));
+}
+
+/* 3 · Lift: towards the viewer, scale ~1.08, soft shadow (held through Travel). */
+.metal-screen[data-phase='lift'] .segment[data-selected] .segment__body,
+.metal-screen[data-phase='travel'] .segment[data-selected] .segment__body {
+  transform: perspective(400px) translateZ(12px) scale(1.08);
+  filter: drop-shadow(0 6px 5px rgb(0 0 0 / 0.55));
+}
+
+/* 4 · Travel: before it, the detail is not there; then it slides in along Y (down) or X (right). */
+.metal-sheet { transition: opacity 260ms ease-out, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.metal-screen[data-phase='flare'] .metal-sheet,
+.metal-screen[data-phase='turn'] .metal-sheet,
+.metal-screen[data-phase='lift'] .metal-sheet {
+  opacity: 0;
+  transform: translateY(48px);
+}
+.metal-screen[data-phase='flare'] .metal-screen__wheel[data-face='right'] ~ .metal-sheet,
+.metal-screen[data-phase='turn'] .metal-screen__wheel[data-face='right'] ~ .metal-sheet,
+.metal-screen[data-phase='lift'] .metal-screen__wheel[data-face='right'] ~ .metal-sheet {
+  transform: translateX(48px);
+}
+/* While the Wheel flies in from the Wheel screen, don't clip it. */
+.metal-screen[data-reveal='hidden'] .metal-screen__wheel { overflow: visible; }
+
+/* 5 · Mist: the body lines come through a drifting mist mask, one after another. */
+.metal-screen[data-reveal='hidden'] .metal-sheet__reveal { opacity: 0; }
+.metal-screen[data-reveal='mist'] .metal-sheet__reveal {
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 65%);
+  mask-size: 100% 300%;
+  animation: mist-in 240ms ease-out both;
+  animation-delay: calc(var(--reveal-index, 0) * 40ms);
+}
+@keyframes mist-in {
+  from {
+    opacity: 0;
+    mask-position: 0 100%;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    mask-position: 0 0;
+    transform: none;
+  }
+}
+
+/* 6 · Return: the detail sinks into the mist, the Segment settles with a little overshoot. */
+.metal-screen[data-phase='closing'][data-motion='full'] .metal-sheet {
+  opacity: 0;
+  transform: translateY(32px);
+  transition-duration: 300ms;
+}
+.metal-screen[data-phase='closing'][data-motion='full'] .metal-screen__wheel[data-face='right'] ~ .metal-sheet {
+  transform: translateX(32px);
+}
+.metal-screen[data-phase='closing'] .segment__body {
+  transition: transform 420ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.metal-screen[data-phase='closing'] .wheel[data-has-selection] .segment { opacity: 1; }
+
+/* Reduce motion: steps 2–4 are one ~200 ms cross-fade; nothing turns, lifts or drifts. */
+.metal-screen[data-phase='fade'] { animation: cross-fade 200ms ease-out both; }
+.metal-screen[data-phase='closing'][data-motion='reduced'] {
+  opacity: 0;
+  transition: opacity 200ms ease-in;
+}
+@keyframes cross-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.metal-screen[data-motion='reduced'] .segment,
+.metal-screen[data-motion='reduced'] .segment__body,
+.metal-screen[data-motion='reduced'] .metal-sheet { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .segment,
+  .segment__body,
+  .segment__shape,
+  .metal-sheet { transition: none; }
+}
