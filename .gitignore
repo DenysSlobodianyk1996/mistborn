@@ -9,6 +9,10 @@ docs/copyrights/**/*.png
 .DS_Store
 node_modules/
 dist/
+# Playwright (npm run e2e): its build, report and failure traces
+dist-e2e/
+playwright-report/
+test-results/
 .claude/worktrees/
 .scratch/
 
