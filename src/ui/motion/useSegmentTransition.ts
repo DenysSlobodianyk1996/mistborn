@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { animate, useMotionValue, type MotionValue } from 'motion/react';
+import { animate, useMotionValue, type AnimationPlaybackControls, type MotionValue } from 'motion/react';
 import { useLocation, useNavigate } from 'react-router';
 import { readOpenState, type Rect, type ReturnState } from './navigation';
 import { OPENING, RETURN_SPRING, STORYBOARD, TURN_SPRING, type Phase } from './storyboard';
@@ -33,6 +33,7 @@ export function useSegmentTransition({ id, rotation }: { id: string; rotation: n
   const headRef = useRef<HTMLDivElement>(null);
   const wheelRef = useRef<HTMLDivElement>(null);
   const closing = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const returning = useRef<AnimationPlaybackControls | null>(null);
   const delayFirstTurn = useRef(opening !== null && !reduced);
 
   // Focus the detail heading once it opens (also for deep links).
@@ -86,6 +87,10 @@ export function useSegmentTransition({ id, rotation }: { id: string; rotation: n
       if (!closing.current) return;
       clearTimeout(closing.current);
       closing.current = null;
+      // Stop the Wheel's way back and put it where it rests on the detail.
+      returning.current?.stop();
+      returning.current = null;
+      if (wheelRef.current) void animate(wheelRef.current, { x: 0, y: 0, scale: 1 }, { duration: 0 });
       setPhase('open');
     },
     [id],
@@ -99,7 +104,7 @@ export function useSegmentTransition({ id, rotation }: { id: string; rotation: n
     setPhase('closing');
     if (!reduced) {
       animate(turn, nearestTurn(turn.get(), 0), RETURN_SPRING);
-      if (opening?.wheelRect) flip(wheelRef.current, opening.wheelRect, 'to');
+      if (opening?.wheelRect) returning.current = flip(wheelRef.current, opening.wheelRect, 'to');
     }
     const state: ReturnState = { focusId: id };
     closing.current = setTimeout(() => {
@@ -131,15 +136,16 @@ function nearestTurn(current: number, target: number): number {
 /**
  * Shared layout of the Wheel between the two screens: animate the Wheel from
  * (or back to) where it sat on the Wheel screen, during Flare → Lift.
+ * Returns the controls, or null when there is nothing to animate.
  */
-function flip(el: HTMLElement | null, rect: Rect, direction: 'from' | 'to') {
-  if (!el) return;
+function flip(el: HTMLElement | null, rect: Rect, direction: 'from' | 'to'): AnimationPlaybackControls | null {
+  if (!el) return null;
   const now = el.getBoundingClientRect();
-  if (!now.width || !rect.width) return;
+  if (!now.width || !rect.width) return null;
   const at = { x: rect.x - now.x, y: rect.y - now.y, scale: rect.width / now.width };
   const rest = { x: 0, y: 0, scale: 1 };
   const [a, b] = direction === 'from' ? [at, rest] : [rest, at];
-  void animate(
+  return animate(
     el,
     { x: [a.x, b.x], y: [a.y, b.y], scale: [a.scale, b.scale] },
     direction === 'from'

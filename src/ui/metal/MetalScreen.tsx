@@ -164,7 +164,7 @@ function MetalSheet({
             {m.arts.map((a) => (
               <article key={a.art} className="metal-sheet__card" aria-labelledby={`${uid}-card-${a.art}`}>
                 <h2 id={`${uid}-card-${a.art}`} className="metal-sheet__card-title">
-                  {a.name}
+                  <ArtName art={a} />
                 </h2>
                 <ArtBody art={a} className="metal-sheet__card-body" />
               </article>
@@ -188,7 +188,7 @@ function MetalSheet({
                 onClick={() => onArt(a.art)}
                 onKeyDown={onTabKey}
               >
-                {a.name}
+                <ArtName art={a} />
               </button>
             ))}
           </div>
@@ -210,6 +210,13 @@ function MetalSheet({
       </button>
     </section>
   );
+}
+
+/** An Art's name, or the veiled title while the Art is beyond Reading progress. */
+function ArtName({ art }: { art: MetalArt }) {
+  const t = useStrings();
+  if (!art.hidden) return art.name;
+  return `${t.hiddenTitle} · ${t.bookShort} ${art.hidden.firstBook}`;
 }
 
 /** One Art's summary, "Not revealed in the trilogy", or a Hidden fact in mist. */

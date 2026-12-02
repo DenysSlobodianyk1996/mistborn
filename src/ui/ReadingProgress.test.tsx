@@ -55,7 +55,7 @@ describe('first launch', () => {
 describe('Hidden facts in the Metal detail', () => {
   it('veils Hemalurgy before Book 3, and reveals it on request', async () => {
     const { user } = renderApp({ route: '/metal/steel', readingProgress: 1 });
-    await user.click(screen.getByRole('tab', { name: 'Гемалургія' }));
+    await user.click(screen.getByRole('tab', { name: 'Сховано в імлі · книга 3' }));
     const panel = screen.getByRole('tabpanel');
     expect(within(panel).getByText('Сховано в імлі')).toBeVisible();
     expect(within(panel).getByText(/книзі 3/)).toBeVisible();
@@ -63,6 +63,13 @@ describe('Hidden facts in the Metal detail', () => {
 
     await user.click(within(panel).getByRole('button', { name: 'Показати спойлер' }));
     expect(screen.getByRole('tabpanel')).toHaveTextContent(/Відбирає алломантичні фізичні здібності/);
+    expect(screen.getByRole('tab', { name: 'Гемалургія' })).toBeVisible();
+  });
+
+  it('does not name a hidden Art: its tab is veiled too', () => {
+    renderApp({ route: '/metal/steel', readingProgress: 1 });
+    expect(screen.getByRole('main')).not.toHaveTextContent(/Гемалургія|Hemalurgy/);
+    expect(screen.getByRole('tab', { name: 'Сховано в імлі · книга 3' })).toBeVisible();
   });
 
   it('opens a veiled Segment as a veiled Metal, revealed on request', async () => {
@@ -93,7 +100,8 @@ describe('Hidden facts in the Metal detail', () => {
   it('veils the Hemalurgy card on wide screens too', async () => {
     setViewportWidth(1280);
     const { user } = renderApp({ route: '/metal/steel', readingProgress: 2 });
-    const card = screen.getByRole('article', { name: 'Гемалургія' });
+    expect(screen.getByRole('main')).not.toHaveTextContent(/Гемалургія|Hemalurgy/);
+    const card = screen.getByRole('article', { name: 'Сховано в імлі · книга 3' });
     expect(card).not.toHaveTextContent(/Відбирає/);
     await user.click(within(card).getByRole('button', { name: 'Показати спойлер' }));
     expect(screen.getByRole('article', { name: 'Гемалургія' })).toHaveTextContent(/Відбирає/);

@@ -11,7 +11,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 12px 0 8px;
+  padding: calc(14px + env(safe-area-inset-top)) 12px 0 8px;
 }
 .metal-screen__back {
   display: inline-flex;
