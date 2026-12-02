@@ -46,7 +46,7 @@ The SVG paths live in `Symbols.dc.html` (`ICON`) and are reused by the Wheel, th
 
 **Open points:**
 - Metal symbols: the first original set is drawn (see above). Push/Pull is no longer marked on the symbol; the pair sits side by side in each Ring, and the Metal detail shows Polarity as a badge.
-- Ukrainian terms marked `*` are provisional (see `docs/content-catalogue.md`). The UA titles of Books 1 and 3 are unknown, so EN titles are shown for now.
+- Ukrainian terms marked `*` are provisional (see `docs/content-catalogue.md`). The UA titles of Books 1 and 3 are confirmed: «Остання Імперія» and «Герой Віків».
 - All descriptions are our own words.
 
 ### About the snapshot

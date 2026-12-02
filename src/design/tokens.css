@@ -1,0 +1,49 @@
+/*
+ * Ash & Mist design tokens (docs/design/README.md, round 1, approved 2026-12-02).
+ * The single source of colours and type; components use these variables only.
+ */
+:root {
+  /* Ground and surfaces */
+  --ground: #0e1013;
+  --surface: #13171b;
+  --surface-raised: #232a33;
+  --hub: #11151a;
+  --border: #222830;
+  --border-strong: #343c47;
+  --line: #3b4552;
+  --line-faint: #2a313a;
+
+  /* Text */
+  --text: #e8e6e1;
+  --text-soft: #c3c8cf;
+  --text-muted: #a3a9b2;
+  --text-locked: #8d97a3;
+
+  /* Mist */
+  --mist: #9fb3c8;
+  --mist-light: #c9d6e3;
+  --mist-blue: #7fa7d6;
+  --mist-pale: #c8ced6;
+
+  /* Quarter accents */
+  --quarter-physical: #8fb4e3;
+  --quarter-mental: #d6b36a;
+  --quarter-temporal: #b9a6e0;
+  --quarter-enhancement: #86c7b5;
+
+  /* Type (both faces cover Cyrillic) */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-text: Inter, system-ui, sans-serif;
+
+  /* Shape */
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  color-scheme: dark;
+}
+
+/* Elements tagged with data-quarter get that Quarter's accent as --accent. */
+[data-quarter='physical'] { --accent: var(--quarter-physical); }
+[data-quarter='mental'] { --accent: var(--quarter-mental); }
+[data-quarter='temporal'] { --accent: var(--quarter-temporal); }
+[data-quarter='enhancement'] { --accent: var(--quarter-enhancement); }

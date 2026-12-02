@@ -1,0 +1,274 @@
+/* Metal detail. Values follow docs/design/ash-and-mist/Detail.dc.html (phone). */
+.metal-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.metal-screen__bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(14px + env(safe-area-inset-top)) 12px 0 8px;
+}
+.metal-screen__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--mist-light);
+  text-decoration: none;
+  font-size: 14px;
+}
+.metal-screen__steps { display: flex; gap: 6px; }
+.metal-screen__step {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #2c333d;
+  background: transparent;
+  color: var(--mist-light);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.metal-screen__icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.metal-screen__back:focus-visible,
+.metal-screen__step:focus-visible,
+.metal-sheet__tab:focus-visible,
+.metal-sheet__pair:focus-visible {
+  outline: 2px solid var(--mist);
+  outline-offset: 2px;
+}
+
+/* The Wheel peeks from above the sheet, selected Segment facing down. */
+.metal-screen__wheel {
+  position: relative;
+  height: 236px;
+  overflow: hidden;
+}
+.metal-screen__wheel-inner {
+  position: absolute;
+  left: 50%;
+  top: -84px;
+  width: 300px;
+  transform: translateX(-50%);
+}
+
+/* Sheet */
+.metal-sheet {
+  position: relative;
+  margin-top: -14px;
+  border-radius: 26px 26px 0 0;
+  border-top: 1px solid #2c333d;
+  background: #15191e;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 24px;
+  overflow: hidden;
+}
+.metal-sheet__glow {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: -40px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.14;
+  filter: blur(30px);
+  pointer-events: none;
+}
+.metal-sheet__head {
+  position: relative;
+  padding: 20px 20px 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.metal-sheet__symbol { width: 56px; height: 56px; flex: 0 0 auto; }
+.metal-sheet__roundel { fill: var(--ground); stroke: var(--accent); stroke-width: 1.6; }
+.metal-sheet__roundel--filled { fill: var(--accent); stroke: none; }
+.metal-sheet__glyph {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.metal-sheet[data-ring='internal'] .metal-sheet__glyph { stroke: var(--ground); }
+.metal-sheet__titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.metal-sheet__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1;
+}
+.metal-sheet__sub { margin: 0; font-size: 13px; color: var(--text-muted); }
+
+.metal-sheet__badges {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 20px 0;
+}
+.metal-sheet__badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 12px;
+}
+.metal-sheet__badge--quarter { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+.metal-sheet__tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 16px 20px 0;
+  border-bottom: 1px solid #2c333d;
+}
+.metal-sheet__tab {
+  min-height: 44px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  cursor: pointer;
+  font: 500 14px var(--font-text);
+  color: var(--text-muted);
+}
+.metal-sheet__tab[aria-selected='true'] {
+  font-weight: 600;
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.metal-sheet__panel {
+  position: relative;
+  padding: 16px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 150px;
+}
+.metal-sheet__body { margin: 0; font-size: 16px; line-height: 1.55; color: var(--text); }
+.metal-sheet__body--unknown { color: var(--text-locked); font-style: italic; }
+.metal-sheet__example {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #1b2027;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+.metal-sheet__example-book {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.metal-sheet__pair {
+  position: relative;
+  margin: 18px 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid #2c333d;
+  background: transparent;
+  color: var(--text);
+  font: 500 14px var(--font-text);
+  cursor: pointer;
+  text-align: left;
+}
+.metal-sheet__pair strong { font-weight: 600; }
+
+/* ---------------------------------------------------------------------------
+ * Wide layout (≥ 1024 px, design: Desktop.dc.html): Wheel left, detail right,
+ * the selected Segment facing right, the three Arts as cards.
+ * ------------------------------------------------------------------------- */
+.shell[data-layout='wide'] .metal-screen__bar { padding: 0 24px; }
+.shell[data-layout='wide'] .metal-screen__body {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 8px 32px 0;
+}
+.shell[data-layout='wide'] .metal-screen__wheel {
+  flex: 1 1 420px;
+  min-width: 0;
+  max-width: 600px;
+  height: auto;
+  overflow: visible;
+}
+.shell[data-layout='wide'] .metal-screen__wheel-inner {
+  position: static;
+  width: 100%;
+  transform: none;
+}
+.shell[data-layout='wide'] .metal-sheet {
+  flex: 999 1 460px;
+  min-width: 0;
+  margin: 0;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+.shell[data-layout='wide'] .metal-sheet__glow { display: none; }
+.shell[data-layout='wide'] .metal-sheet__head { padding: 0; gap: 16px; }
+.shell[data-layout='wide'] .metal-sheet__symbol { width: 64px; height: 64px; }
+.shell[data-layout='wide'] .metal-sheet__name { font-size: 52px; }
+.shell[data-layout='wide'] .metal-sheet__sub { font-size: 14px; }
+.shell[data-layout='wide'] .metal-sheet__badges { padding: 0; gap: 8px; }
+.shell[data-layout='wide'] .metal-sheet__badge { padding: 5px 12px; font-size: 13px; }
+.shell[data-layout='wide'] .metal-sheet__example { padding: 14px 16px; border-radius: 16px; font-size: 15px; }
+.shell[data-layout='wide'] .metal-sheet__pair { align-self: flex-start; margin: 0; min-height: 48px; gap: 12px; }
+
+.metal-sheet__cards { display: flex; flex-wrap: wrap; gap: 14px; }
+.metal-sheet__card {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  border: 1px solid #2c333d;
+  background: rgba(21, 25, 30, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.metal-sheet__card-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.metal-sheet__card-body { margin: 0; font-size: 15px; line-height: 1.5; }

@@ -1,0 +1,228 @@
+/* App shell, screen chrome and legend. Values follow docs/design/ash-and-mist/Main.dc.html. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.shell {
+  position: relative;
+  min-height: 100dvh;
+  max-width: 560px;
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell__main {
+  position: relative;
+  flex: 1;
+  padding-bottom: 96px; /* room for the fixed nav */
+}
+
+/* Mist layers */
+.mist__layer {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.mist__layer--1 { left: -120px; top: 120px; width: 420px; height: 220px; background: var(--mist); opacity: 0.1; filter: blur(60px); }
+.mist__layer--2 { right: -160px; top: 420px; width: 460px; height: 240px; background: var(--mist-blue); opacity: 0.09; filter: blur(70px); }
+.mist__layer--3 { left: -60px; bottom: 60px; width: 520px; height: 160px; background: var(--mist-pale); opacity: 0.06; filter: blur(50px); }
+
+/* Screen chrome */
+.screen__header {
+  /* Android edge-to-edge (and notched phones): clear the status bar. */
+  padding: calc(20px + env(safe-area-inset-top)) 16px 8px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.screen__header--with-actions {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.screen__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Locale switch (УКР ⇄ EN) */
+.locale-switch {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #343c47;
+  border-radius: 999px;
+}
+.locale-switch__option {
+  min-width: 44px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: 600 12px var(--font-text);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.locale-switch__option[aria-pressed='true'] {
+  background: #232a33;
+  color: var(--text);
+}
+.locale-switch__option:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.screen__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+.screen__subtitle,
+.screen__note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.screen__note { padding: 8px 20px; font-size: 15px; }
+
+/* Wheel screen */
+.wheel-screen__wheel {
+  padding: 18px 16px 6px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.legend {
+  margin: 6px 20px 0;
+  padding: 14px 16px;
+  border: 1px solid #262d36;
+  border-radius: var(--radius-card);
+  background: rgba(23, 26, 31, 0.72);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.legend__item { display: flex; align-items: center; gap: 8px; }
+.legend__item--wide { grid-column: 1 / -1; }
+.legend__filled { fill: var(--mist); }
+.legend__hollow { fill: none; stroke: var(--mist); stroke-width: 1.5; }
+.legend__arc { fill: none; stroke: var(--mist); stroke-width: 3; stroke-linecap: round; }
+.legend__arc--faint { stroke-opacity: 0.55; }
+
+/* Bottom navigation */
+.nav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 560px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 8px 12px calc(20px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: rgba(14, 16, 19, 0.94);
+  z-index: 10;
+}
+.nav__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 52px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 12px;
+}
+.nav__link[aria-current='page'] { color: var(--text); font-weight: 600; }
+.nav__link:focus-visible { outline: 2px solid var(--mist); outline-offset: 2px; border-radius: 8px; }
+.nav__icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nav__link[aria-current='page'] .nav__icon { stroke: var(--quarter-physical); }
+
+/* ---------------------------------------------------------------------------
+ * Wide layout (≥ 1024 px, design: Desktop.dc.html). The shell carries
+ * data-layout="wide|phone" from useLayout(); the breakpoint matches WIDE_QUERY.
+ * ------------------------------------------------------------------------- */
+html,
+body { overflow-x: hidden; }
+
+.shell[data-layout='wide'] { max-width: 1280px; }
+.shell[data-layout='wide'] .shell__main { padding-bottom: 48px; }
+/* No bottom nav on wide screens: the PWA update prompt drops to the edge. */
+.shell[data-layout='wide'] .update { bottom: 24px; }
+
+.topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: calc(20px + env(safe-area-inset-top)) 32px 20px;
+}
+.topbar__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+}
+.topbar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.topbar__divider { width: 1px; height: 24px; margin: 0 8px; background: #2c333d; }
+
+.nav--top {
+  position: static;
+  transform: none;
+  width: auto;
+  max-width: none;
+  display: flex;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.nav--top .nav__link {
+  flex-direction: row;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.nav--top .nav__icon { display: none; }
+.nav--top .nav__link[aria-current='page'] { background: #1b2027; }
+
+.shell[data-layout='wide'] .screen__header { padding: 8px 32px 0; } /* under the topbar */
+.shell[data-layout='wide'] .wheel-screen__wheel { max-width: 600px; }
+.shell[data-layout='wide'] .legend { max-width: 600px; margin: 6px auto 0; }
