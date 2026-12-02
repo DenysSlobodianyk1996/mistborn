@@ -1,11 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { enterApp } from './app';
 
-// The Glossary screen arrives with #13 (branch feat/13-glossary); until it is
-// merged /glossary is a placeholder. Written against #13's screen and checked
-// on it; delete this fixme once #13 is in.
-test.fixme(true, 'Glossary screen lands with #13');
-
 test('Glossary: search by alias → open an entry', async ({ page }) => {
   await enterApp(page);
   await page.getByRole('navigation', { name: 'Розділи' }).getByRole('link', { name: 'Словник' }).click();
