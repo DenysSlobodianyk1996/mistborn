@@ -12,7 +12,7 @@ Planned as a web app, an installable PWA and an Android app (Capacitor).
 
 ## Status
 
-🎨 **Design stage.** Nothing is implemented yet. Design round 1 (Ash & Mist) is in review; after approval come tickets, then implementation.
+🛠️ **Ready to build.** Design round 1 (Ash & Mist) is approved, and implementation is split into [tickets #5–#16](https://github.com/DenysSlobodianyk1996/mistborn/issues/1). Nothing is implemented yet.
 
 | Doc | What |
 |---|---|

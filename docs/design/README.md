@@ -4,7 +4,7 @@ The Design phase from the [spec (#1)](https://github.com/DenysSlobodianyk1996/mi
 
 | Round | Live canvas | Local snapshot | Status |
 |---|---|---|---|
-| 1 · Ash & Mist | [Claude Design canvas](https://claude.ai/artifact/DQheCLtepVWoedhdQ9u1NG) (private to the owner) | [`ash-and-mist/`](ash-and-mist/) | In review |
+| 1 · Ash & Mist | [Claude Design canvas](https://claude.ai/artifact/DQheCLtepVWoedhdQ9u1NG) (private to the owner) | [`ash-and-mist/`](ash-and-mist/) | ✅ Approved 2026-12-02 |
 
 ## Round 1 · Ash & Mist (2026-12-02)
 

@@ -2,9 +2,7 @@
 
 Unofficial fan reference for Brandon Sanderson's Mistborn trilogy: a clickable Wheel of Metals plus a Glossary. Web app → PWA → Android (Capacitor).
 
-**Status:** documentation and spec only. No app code yet. The spec is [issue #1 "Spec: Allomancy Wheel v1"](https://github.com/DenysSlobodianyk1996/mistborn/issues/1).
-
-**Design gate:** do not implement anything, and don't run `/to-tickets`, until the Design phase in the spec (Claude Design, local or external) is done and the owner has approved it. The approved design may change the spec's Implementation Decisions.
+**Status:** design approved (2026-12-02). Implementation is ticketed as sub-issues #5–#16 of [spec #1](https://github.com/DenysSlobodianyk1996/mistborn/issues/1); start with the walking skeleton (#5) and follow the native blocking links. Build to the approved design in `docs/design/ash-and-mist/`.
 
 ## Read first
 
