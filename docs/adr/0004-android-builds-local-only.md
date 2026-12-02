@@ -6,3 +6,7 @@ For now the app ships as a PWA and as Android **APK and AAB files built locally*
 
 - An AAB is produced even though no store uses it yet, so a later Play submission needs no build changes.
 - Releases are manual: build locally, attach the files to a GitHub Release by hand if wanted.
+
+## Update (2026-12-02)
+
+Automatic web deployment is now switched on, at the owner's request: every push to `main` builds the web app and deploys it to GitHub Pages (`.github/workflows/pages.yml`). Android stays as decided above: local builds only, no store, no Android CI/CD.
