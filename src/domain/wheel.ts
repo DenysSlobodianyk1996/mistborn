@@ -1,0 +1,38 @@
+/**
+ * The Wheel's axes (see GLOSSARY.md). Shared vocabulary for the Content and
+ * Wheel geometry modules; no data and no layout lives here.
+ */
+
+/** Clockwise from the top of the Wheel. */
+export const QUARTERS = ['physical', 'mental', 'temporal', 'enhancement'] as const;
+export type Quarter = (typeof QUARTERS)[number];
+
+/** Internal = inner Ring, External = outer Ring. */
+export const RINGS = ['internal', 'external'] as const;
+export type Ring = (typeof RINGS)[number];
+
+/** Pull sits first (counter-clockwise side) in each Quarter × Ring. */
+export const POLARITIES = ['pull', 'push'] as const;
+export type Polarity = (typeof POLARITIES)[number];
+
+/** A Segment's place on the Wheel. */
+export interface Position {
+  quarter: Quarter;
+  ring: Ring;
+  polarity: Polarity;
+}
+
+/** All 16 Segment positions. */
+export const POSITIONS: readonly Position[] = QUARTERS.flatMap((quarter) =>
+  RINGS.flatMap((ring) => POLARITIES.map((polarity) => ({ quarter, ring, polarity }))),
+);
+
+export type Book = 1 | 2 | 3;
+export const BOOKS: readonly Book[] = [1, 2, 3];
+
+export type Locale = 'uk' | 'en';
+export const LOCALES: readonly Locale[] = ['uk', 'en'];
+export const DEFAULT_LOCALE: Locale = 'uk';
+
+/** A string in every Locale. The content check fails if one is missing. */
+export type Localized = Record<Locale, string>;
