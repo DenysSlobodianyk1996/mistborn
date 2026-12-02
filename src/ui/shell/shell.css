@@ -169,3 +169,57 @@ body {
   stroke-linejoin: round;
 }
 .nav__link[aria-current='page'] .nav__icon { stroke: var(--quarter-physical); }
+
+/* ---------------------------------------------------------------------------
+ * Wide layout (≥ 1024 px, design: Desktop.dc.html). The shell carries
+ * data-layout="wide|phone" from useLayout(); the breakpoint matches WIDE_QUERY.
+ * ------------------------------------------------------------------------- */
+html,
+body { overflow-x: hidden; }
+
+.shell[data-layout='wide'] { max-width: 1280px; }
+.shell[data-layout='wide'] .shell__main { padding-bottom: 48px; }
+
+.topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 32px;
+}
+.topbar__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+}
+.topbar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.topbar__divider { width: 1px; height: 24px; margin: 0 8px; background: #2c333d; }
+
+.nav--top {
+  position: static;
+  transform: none;
+  width: auto;
+  max-width: none;
+  display: flex;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.nav--top .nav__link {
+  flex-direction: row;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.nav--top .nav__icon { display: none; }
+.nav--top .nav__link[aria-current='page'] { background: #1b2027; }
+
+.shell[data-layout='wide'] .screen__header { padding: 8px 32px 0; }
+.shell[data-layout='wide'] .wheel-screen__wheel { max-width: 600px; }
+.shell[data-layout='wide'] .legend { max-width: 600px; margin: 6px auto 0; }

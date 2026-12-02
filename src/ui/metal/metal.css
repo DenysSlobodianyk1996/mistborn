@@ -206,3 +206,69 @@
   text-align: left;
 }
 .metal-sheet__pair strong { font-weight: 600; }
+
+/* ---------------------------------------------------------------------------
+ * Wide layout (≥ 1024 px, design: Desktop.dc.html): Wheel left, detail right,
+ * the selected Segment facing right, the three Arts as cards.
+ * ------------------------------------------------------------------------- */
+.shell[data-layout='wide'] .metal-screen__bar { padding: 0 24px; }
+.shell[data-layout='wide'] .metal-screen__body {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 8px 32px 0;
+}
+.shell[data-layout='wide'] .metal-screen__wheel {
+  flex: 1 1 420px;
+  min-width: 0;
+  max-width: 600px;
+  height: auto;
+  overflow: visible;
+}
+.shell[data-layout='wide'] .metal-screen__wheel-inner {
+  position: static;
+  width: 100%;
+  transform: none;
+}
+.shell[data-layout='wide'] .metal-sheet {
+  flex: 999 1 460px;
+  min-width: 0;
+  margin: 0;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+.shell[data-layout='wide'] .metal-sheet__glow { display: none; }
+.shell[data-layout='wide'] .metal-sheet__head { padding: 0; gap: 16px; }
+.shell[data-layout='wide'] .metal-sheet__symbol { width: 64px; height: 64px; }
+.shell[data-layout='wide'] .metal-sheet__name { font-size: 52px; }
+.shell[data-layout='wide'] .metal-sheet__sub { font-size: 14px; }
+.shell[data-layout='wide'] .metal-sheet__badges { padding: 0; gap: 8px; }
+.shell[data-layout='wide'] .metal-sheet__badge { padding: 5px 12px; font-size: 13px; }
+.shell[data-layout='wide'] .metal-sheet__example { padding: 14px 16px; border-radius: 16px; font-size: 15px; }
+.shell[data-layout='wide'] .metal-sheet__pair { align-self: flex-start; margin: 0; min-height: 48px; gap: 12px; }
+
+.metal-sheet__cards { display: flex; flex-wrap: wrap; gap: 14px; }
+.metal-sheet__card {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  border: 1px solid #2c333d;
+  background: rgba(21, 25, 30, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.metal-sheet__card-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.metal-sheet__card-body { margin: 0; font-size: 15px; line-height: 1.5; }
