@@ -1,4 +1,4 @@
-import type { Art, Localized, Polarity, Quarter, Ring } from '../../domain/wheel';
+import type { Art, Book, Localized, Polarity, Quarter, Ring } from '../../domain/wheel';
 
 /** Names of the three Arts. UA «Гемалургія» is provisional (not in the UA Book 2). */
 export const ART_NAMES: Record<Art, Localized> = {
@@ -24,4 +24,11 @@ export const RING_NAMES: Record<Ring, Localized> = {
 export const POLARITY_NAMES: Record<Polarity, Localized> = {
   pull: { uk: 'притягальний', en: 'Pull' },
   push: { uk: 'штовхальний', en: 'Push' },
+};
+
+/** The trilogy's titles. UA titles confirmed by the owner (#6); Book 2 from the UA Source edition. */
+export const BOOK_TITLES: Record<Book, Localized> = {
+  1: { uk: 'Остання Імперія', en: 'The Final Empire' },
+  2: { uk: 'Джерело Вознесіння', en: 'The Well of Ascension' },
+  3: { uk: 'Герой Віків', en: 'The Hero of Ages' },
 };

@@ -4,7 +4,9 @@ import { getMetal, type MetalDetail } from '../../content';
 import { SYMBOL_GRID, symbolFor } from '../../design/symbols';
 import { ARTS, type Art } from '../../domain/wheel';
 import { useLocale, useStrings } from '../../i18n';
+import { useSpoilers } from '../../settings';
 import { rotationToFace } from '../../wheel-geometry';
+import { InlineVeil, Veil } from '../spoilers/Veil';
 import { Wheel } from '../wheel/Wheel';
 import './metal.css';
 
@@ -19,7 +21,8 @@ export function MetalScreen() {
   const t = useStrings();
   const navigate = useNavigate();
   const [art, setArt] = useState<Art>('allomancy');
-  const metal = getMetal(id, locale);
+  const { readingProgress, revealed } = useSpoilers();
+  const metal = getMetal(id, locale, readingProgress, revealed);
 
   if (!metal) return <Navigate to="/" replace />;
   const go = (to: string) => void navigate(`/metal/${to}`);
@@ -91,19 +94,29 @@ function MetalSheet({
   };
 
   return (
-    <section className="metal-sheet" data-quarter={m.quarter} data-ring={m.ring} aria-label={m.name}>
+    <section
+      className="metal-sheet"
+      data-quarter={m.quarter}
+      data-ring={m.ring}
+      data-veiled={m.veiled || undefined}
+      aria-label={m.name ?? t.hiddenTitle}
+    >
       <div className="metal-sheet__glow" aria-hidden="true" />
       <div className="metal-sheet__head">
         <svg className="metal-sheet__symbol" viewBox="-12 -12 24 24" aria-hidden="true">
           <circle r={10.5} className={inner ? 'metal-sheet__roundel metal-sheet__roundel--filled' : 'metal-sheet__roundel'} />
-          <path d={symbolFor(m.id)} transform={`translate(${-half} ${-half}) scale(${scale})`} className="metal-sheet__glyph" />
+          {!m.veiled && (
+            <path d={symbolFor(m.id)} transform={`translate(${-half} ${-half}) scale(${scale})`} className="metal-sheet__glyph" />
+          )}
         </svg>
         <div className="metal-sheet__titles">
-          <h1 className="metal-sheet__name">{m.name}</h1>
-          <p className="metal-sheet__sub">
-            <span lang={locale === 'uk' ? 'en' : 'uk'}>{m.otherName}</span> ·{' '}
-            {m.misting ?? t.mistingNotNamed}
-          </p>
+          <h1 className="metal-sheet__name">{m.name ?? t.hiddenTitle}</h1>
+          {!m.veiled && (
+            <p className="metal-sheet__sub">
+              <span lang={locale === 'uk' ? 'en' : 'uk'}>{m.otherName}</span> ·{' '}
+              {m.mistingHidden ? <InlineVeil hidden={m.mistingHidden} /> : (m.misting ?? t.mistingNotNamed)}
+            </p>
+          )}
         </div>
       </div>
 
@@ -113,42 +126,56 @@ function MetalSheet({
         <li className="metal-sheet__badge">{m.polarityName}</li>
       </ul>
 
-      <div role="tablist" aria-label={t.artsLabel} className="metal-sheet__tabs">
-        {m.arts.map((a) => (
-          <button
-            key={a.art}
-            id={tabId(a.art)}
-            type="button"
-            role="tab"
-            aria-selected={a.art === art}
-            aria-controls={panelId}
-            tabIndex={a.art === art ? 0 : -1}
-            className="metal-sheet__tab"
-            onClick={() => onArt(a.art)}
-            onKeyDown={onTabKey}
-          >
-            {a.name}
-          </button>
-        ))}
-      </div>
-
-      <div role="tabpanel" id={panelId} aria-labelledby={tabId(art)} className="metal-sheet__panel">
-        {current.summary ? (
-          <p className="metal-sheet__body">{current.summary}</p>
-        ) : (
-          <p className="metal-sheet__body metal-sheet__body--unknown">{t.notRevealed}</p>
-        )}
-        {example && (
-          <div className="metal-sheet__example">
-            <span className="metal-sheet__example-book">{t.inBook} {example.firstBook}</span>
-            {example.text}
+      {m.hidden ? (
+        <div className="metal-sheet__panel">
+          <Veil hidden={m.hidden} what="metal" />
+        </div>
+      ) : (
+        <>
+          <div role="tablist" aria-label={t.artsLabel} className="metal-sheet__tabs">
+            {m.arts.map((a) => (
+              <button
+                key={a.art}
+                id={tabId(a.art)}
+                type="button"
+                role="tab"
+                aria-selected={a.art === art}
+                aria-controls={panelId}
+                tabIndex={a.art === art ? 0 : -1}
+                className="metal-sheet__tab"
+                onClick={() => onArt(a.art)}
+                onKeyDown={onTabKey}
+              >
+                {a.name}
+              </button>
+            ))}
           </div>
-        )}
-      </div>
+
+          <div role="tabpanel" id={panelId} aria-labelledby={tabId(art)} className="metal-sheet__panel">
+            {current.hidden ? (
+              <Veil hidden={current.hidden} />
+            ) : current.summary ? (
+              <p className="metal-sheet__body">{current.summary}</p>
+            ) : (
+              <p className="metal-sheet__body metal-sheet__body--unknown">{t.notRevealed}</p>
+            )}
+            {example &&
+              !current.hidden &&
+              (example.hidden ? (
+                <Veil hidden={example.hidden} />
+              ) : (
+                <div className="metal-sheet__example">
+                  <span className="metal-sheet__example-book">{t.inBook} {example.firstBook}</span>
+                  {example.text}
+                </div>
+              ))}
+          </div>
+        </>
+      )}
 
       <button type="button" className="metal-sheet__pair" onClick={onPair}>
         <span>
-          {t.pairLabel}: <strong>{m.pair.name}</strong> — {m.pair.polarityName}
+          {t.pairLabel}: <strong>{m.pair.name ?? t.hiddenTitle}</strong> — {m.pair.polarityName}
         </span>
         <svg viewBox="0 0 24 24" aria-hidden="true" className="metal-screen__icon">
           <path d="M4 9h14l-4-4M20 15H6l4 4" />
