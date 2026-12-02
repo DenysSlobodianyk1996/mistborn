@@ -1,5 +1,5 @@
 import { screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { renderApp } from '../../test/render';
 
 const wheel = () => within(screen.getByRole('group', { name: /Коло Алломантії: 16/ }));
@@ -15,6 +15,14 @@ describe('Metal detail', () => {
     expect(steel.getByText(/Монетостріл/)).toBeInTheDocument();
     expect(steel.getByRole('tab', { name: 'Алломантія' })).toHaveAttribute('aria-selected', 'true');
     expect(steel.getByRole('tabpanel')).toHaveTextContent(/Відштовхує найближчий метал/);
+  });
+
+  it('opens at the top, so a Wheel screen scrolled down does not crop the Wheel', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const { user } = renderApp();
+    await user.click(wheel().getByRole('button', { name: /^Сталь —/ }));
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+    scrollTo.mockRestore();
   });
 
   it('opens a Metal from the keyboard', async () => {

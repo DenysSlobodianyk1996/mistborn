@@ -36,8 +36,11 @@ export function useSegmentTransition({ id, rotation }: { id: string; rotation: n
   const returning = useRef<AnimationPlaybackControls | null>(null);
   const delayFirstTurn = useRef(opening !== null && !reduced);
 
-  // Focus the detail heading once it opens (also for deep links).
+  // Open at the top (the Wheel screen may have been scrolled down, which would
+  // crop the Wheel), then focus the detail heading (also for deep links).
+  // First effect, so the opening flip measures the Wheel where it rests.
   useEffect(() => {
+    window.scrollTo(0, 0);
     headingRef.current?.focus({ preventScroll: true });
   }, []);
 
