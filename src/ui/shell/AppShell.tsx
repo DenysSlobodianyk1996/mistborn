@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router';
 import { useStrings } from '../../i18n';
+import { Pwa } from '../../pwa/Pwa';
 import './shell.css';
 
 /** Mist background, the current screen, and the bottom navigation. */
@@ -40,6 +41,7 @@ export function AppShell() {
           {t.navSettings}
         </NavLink>
       </nav>
+      <Pwa />
     </div>
   );
 }

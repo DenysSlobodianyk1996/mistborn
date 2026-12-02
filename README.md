@@ -25,6 +25,21 @@ npm run check   # type-check + lint + tests, in one command
 npm run build   # production build into dist/
 ```
 
+### PWA and GitHub Pages
+
+The build is an installable PWA: a Workbox service worker precaches every built asset (fonts included), so after one online visit the app works with the network off. When a new version is deployed, the app shows an update prompt; nothing reloads until the reader taps **Update**.
+
+The base path comes from `BASE_PATH` (default `./`, which suits Capacitor and any static host). To build for GitHub Pages at `https://<user>.github.io/mistborn/`:
+
+```bash
+npm run build:pages     # BASE_PATH=/mistborn/ npm run build
+npm run preview:pages   # serve dist/ at http://localhost:4173/mistborn/ to try it
+```
+
+Then publish the contents of `dist/` to the Pages branch or folder by hand: there is no deploy workflow (ADR-0004). `dist/404.html` is a copy of the page, so Pages serves the app for any path under the base; routes live in the URL hash (`#/glossary`).
+
+Each Locale has its own install manifest (`manifest.uk.webmanifest`, `manifest.en.webmanifest`), and the page links the current one. The icons in `public/` are drawn from our own Wheel mark (`src/pwa/mark.ts`); after changing it, run `npm run generate-icons` and commit the files it writes.
+
 | Doc | What |
 |---|---|
 | [Spec, issue #1](https://github.com/DenysSlobodianyk1996/mistborn/issues/1) | Problem, user stories, design phase, decisions, testing |
