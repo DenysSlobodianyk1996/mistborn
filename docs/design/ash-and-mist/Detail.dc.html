@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Метал — деталі</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1013}
+a{color:#9FB3C8}a:hover{color:#C9D6E3}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0E1013; color: #E8E6E1; font-family: Inter, sans-serif">
+<div aria-hidden="true" style="position: absolute; left: -100px; top: 40px; width: 460px; height: 240px; border-radius: 50%; background: #9FB3C8; opacity: 0.10; filter: blur(60px)"></div>
+
+<div style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 14px 12px 0 8px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; color: #C9D6E3; text-decoration: none; font-size: 14px">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M15 5 L8 12 L15 19"></path></svg>
+Коло
+</a>
+<div style="display: flex; gap: 6px">
+<button type="button" aria-label="Попередній метал" onClick="{{prev}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2C333D; background: transparent; color: #C9D6E3; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M15 5 L8 12 L15 19"></path></svg>
+</button>
+<button type="button" aria-label="Наступний метал" onClick="{{next}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2C333D; background: transparent; color: #C9D6E3; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M9 5 L16 12 L9 19"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="position: relative; height: 236px; overflow: hidden">
+<div style="position: absolute; left: 45px; top: -84px; width: 300px">
+<dc-import name="Wheel" lang="uk" selected="{{m.id}}" face="down" dim="{{ true }}" lift="{{ 9 }}" progress="{{progress}}" size="300" hint-size="300px,300px"></dc-import>
+</div>
+</div>
+
+<section aria-label="{{m.name}}" style="position: absolute; left: 0; right: 0; top: 278px; bottom: 0; border-radius: 26px 26px 0 0; border-top: 1px solid #2C333D; background: #15191E; display: flex; flex-direction: column; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 40px; right: 40px; top: -40px; height: 80px; border-radius: 50%; background: {{m.accent}}; opacity: 0.14; filter: blur(30px)"></div>
+<div style="position: relative; padding: 20px 20px 0; display: flex; gap: 14px; align-items: center">
+<svg width="56" height="56" viewBox="-12 -12 24 24" aria-hidden="true" style="flex: 0 0 auto">
+<circle cx="0" cy="0" r="10.5" style="{{m.glyphCircle}}"></circle>
+<path d="M -2.6 -3.8 L 2.2 0 L -2.6 3.8" transform="{{m.chevTransform}}" style="{{m.glyphChev}}"></path>
+</svg>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 36px; line-height: 1">{{m.name}}</h1>
+<p style="margin: 0; font-size: 13px; color: #A3A9B2">{{m.en}} · {{m.misting}}</p>
+</div>
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 20px 0">
+<span style="padding: 4px 10px; border-radius: 999px; border: 1px solid {{m.accent}}; color: {{m.accent}}; font-size: 12px; font-weight: 600">{{m.quarter}}</span>
+<span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #3B4552; color: #C3C8CF; font-size: 12px">{{m.ring}}</span>
+<span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #3B4552; color: #C3C8CF; font-size: 12px">{{m.polarity}}</span>
+</div>
+
+<div role="tablist" aria-label="Мистецтва" style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 16px 20px 0; border-bottom: 1px solid #2C333D">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+
+<div role="tabpanel" style="position: relative; flex: 1 1 auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+<sc-if value="{{veiled}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; border-radius: 16px; border: 1px dashed #4A5563; padding: 18px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; background: rgba(159, 179, 200, 0.06)">
+<div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 16px; background: #9FB3C8; opacity: 0.08; filter: blur(8px)"></div>
+<p style="position: relative; margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600">Сховано в імлі</p>
+<p style="position: relative; margin: 0; font-size: 14px; line-height: 1.5; color: #B7BDC5">{{veilText}}</p>
+<button type="button" onClick="{{reveal}}" style="position: relative; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #8FB4E3; background: transparent; color: #C9D6E3; font: 600 14px Inter, sans-serif; cursor: pointer">Показати спойлер</button>
+</div>
+</sc-if>
+<sc-if value="{{shown}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #E8E6E1">{{body}}</p>
+<sc-if value="{{hasExample}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 12px 14px; border-radius: 14px; background: #1B2027; font-size: 14px; line-height: 1.5; color: #C3C8CF">
+<span style="display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #A3A9B2; margin-bottom: 4px">У КНИЗІ {{m.exampleBook}}</span>
+{{m.example}}
+</div>
+</sc-if>
+</sc-if>
+<div style="flex-grow: 1"></div>
+<button type="button" onClick="{{goPair}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid #2C333D; background: transparent; color: #E8E6E1; font: 500 14px Inter, sans-serif; cursor: pointer">
+<span>Пара: <strong style="font-weight: 600">{{m.pairName}}</strong> — {{m.pairVerb}}</span>
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M4 9h14l-4-4M20 15H6l4 4"></path></svg>
+</button>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"progress":{"editor":"int","min":1,"max":3,"default":2},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { i: 3, tab: 0, revealed: {} };
+  }
+  renderVals() {
+    var self = this;
+    var prog = this.props.progress == null ? 2 : this.props.progress;
+    var ACC = ['#8FB4E3', '#D6B36A', '#B9A6E0', '#86C7B5'];
+    var QN = ['Фізичний', 'Ментальний', 'Часовий', 'Підсилювальний'];
+    var UNK = 'У трилогії не розкрито.';
+    var D = [
+      ['tin', 'Олово', 'Tin', 0, 'in', 'pull', 1, 'Оловоокий', 'Загострює всі відчуття: зір у темряві, слух, дотик. Але гучний звук чи спалах світла б’ють сильніше.', 'Накопичує одне з відчуттів — зір, слух, нюх — щоб потім мати його гострішим.', 'Відбирає людські відчуття.', 1, 'Оловоокі стоять на варті й чують кроки, яких не почує ніхто інший.'],
+      ['pewter', "П'ютер", 'Pewter', 0, 'in', 'push', 1, 'Громило', 'Робить тіло сильнішим, швидшим і витривалішим; рани та втома відчуваються слабше, поки метал горить.', 'Накопичує фізичну силу: слабшаєш зараз, щоб стати велетнем пізніше.', 'Відбирає ферухімічні фізичні здібності.', 1, 'Громила ловить важкі удари й не падає, доки не скінчиться п’ютер.'],
+      ['iron', 'Залізо', 'Iron', 0, 'out', 'pull', 1, 'Смикач', 'Тягне найближчий метал до алломанта — або алломанта до металу, якщо той важчий.', 'Накопичує вагу: стаєш легшим зараз, щоб бути важчим потім.', 'Відбирає людську фізичну силу.', 1, 'Смикачі виривають зброю з рук і притягують себе до металевих опор.'],
+      ['steel', 'Сталь', 'Steel', 0, 'out', 'push', 1, 'Монетостріл', 'Відштовхує найближчий метал від алломанта: монета стає кулею, а цвях під ногами — трампліном для стрибка над дахами.', 'Накопичує фізичну швидкість: повільніший зараз — швидший пізніше.', 'Відбирає алломантичні фізичні здібності.', 1, 'Вночі З-імли-народжені летять над містом, відштовхуючись від монет, кинутих під ноги.'],
+      ['zinc', 'Цинк', 'Zinc', 1, 'out', 'pull', 1, 'Підбурювач', 'Збурює емоції інших людей: підсилює ту, що вже є, — гнів, сміливість, відчай.', 'Накопичує швидкість думки.', 'Відбирає людську емоційну стійкість.', 0, ''],
+      ['brass', 'Латунь', 'Brass', 1, 'out', 'push', 1, 'Гамівник', 'Гамує емоції інших: притлумлює зайві, щоб лишилася та, яка потрібна.', 'Накопичує тепло.', 'Відбирає ферухімічні ментальні здібності.', 1, 'Досвідчений гамівник заспокоює натовп так тонко, що ніхто цього не помічає.'],
+      ['copper', 'Мідь', 'Copper', 1, 'in', 'pull', 1, 'Димник', 'Створює «мідну хмару»: усі, хто в ній, спалюють метали непомітно для чужих відчуттів.', 'Накопичує спогади.', 'Відбирає людську ментальну стійкість.', 0, ''],
+      ['bronze', 'Бронза', 'Bronze', 1, 'in', 'push', 1, 'Шукач', 'Дає «чути» алломантичні пульсації: хто поруч спалює метал і який саме.', 'Накопичує недрімливість.', 'Відбирає алломантичні ментальні здібності.', 1, 'Шукач відчуває ритм пульсацій, як далекий барабан.'],
+      ['gold', 'Золото', 'Gold', 2, 'in', 'pull', 1, 'У трилогії не назване', 'Показує тінь себе з минулого — ким ти міг би стати.', 'Накопичує здоров’я.', UNK, 0, ''],
+      ['electrum', 'Електрум*', 'Electrum', 2, 'in', 'push', 2, 'У трилогії не назване', 'Показує тінь власного майбутнього на мить уперед.', UNK, UNK, 0, ''],
+      ['atium', 'Атій', 'Atium', 2, 'out', 'pull', 1, 'У трилогії не назване', 'Показує тіні майбутніх рухів людей поруч — за мить до того, як вони їх зроблять.', 'Накопичує вік.', 'Відбирає алломантичні часові здібності.', 1, 'Двоє, що спалюють атій, б’ються, бачачи безліч тіней одне одного.'],
+      ['malatium', 'Малатій', 'Malatium', 2, 'out', 'push', 1, 'У трилогії не назване', 'Показує тінь минулого іншої людини — ким вона була.', UNK, UNK, 0, ''],
+      ['aluminum', 'Алюміній', 'Aluminum', 3, 'in', 'pull', 2, 'У трилогії не назване', 'Миттєво знищує всі металеві запаси алломанта.', UNK, 'Відбирає алломантичні підсилювальні здібності.', 0, ''],
+      ['duralumin', 'Дюралюміній*', 'Duralumin', 3, 'in', 'push', 2, 'У трилогії не назване', 'Наступний спалений метал вибухає всією силою одразу — і вигорає за мить.', UNK, UNK, 0, '']
+    ];
+    var n = D.length;
+    var i = ((this.state.i % n) + n) % n;
+    var r = D[i];
+    var findIdx = function (id) { for (var j = 0; j < n; j++) { if (D[j][0] === id) return j; } return i; };
+    var pairOf = { tin: 'pewter', pewter: 'tin', iron: 'steel', steel: 'iron', zinc: 'brass', brass: 'zinc', copper: 'bronze', bronze: 'copper', gold: 'electrum', electrum: 'gold', atium: 'malatium', malatium: 'atium', aluminum: 'duralumin', duralumin: 'aluminum' };
+    var pj = findIdx(pairOf[r[0]]);
+    var p = D[pj];
+    var acc = ACC[r[3]];
+    var inner = r[4] === 'in';
+    var dir = r[5] === 'push' ? 0 : 180;
+    var key = r[0] + ':' + this.state.tab;
+    var metalVeiled = r[6] > prog && !this.state.revealed[r[0]];
+    var hemVeiled = this.state.tab === 2 && prog < 3 && !this.state.revealed[key];
+    var veiled = metalVeiled || hemVeiled;
+    var tabLabels = ['Алломантія', 'Ферухімія', 'Гемалургія*'];
+    var tabs = tabLabels.map(function (l, t) {
+      var on = t === self.state.tab;
+      return {
+        label: l,
+        selected: on ? 'true' : 'false',
+        pick: function () { self.setState({ tab: t }); },
+        style: 'min-height: 44px; border: 0; background: transparent; cursor: pointer; font: ' + (on ? '600' : '500') + ' 14px Inter, sans-serif; color: ' + (on ? '#E8E6E1' : '#A3A9B2') + '; border-bottom: 2px solid ' + (on ? acc : 'transparent') + '; margin-bottom: -1px'
+      };
+    });
+    var bodies = [r[8], r[9], r[10]];
+    var exampleBook = r[11];
+    return {
+      progress: prog,
+      m: {
+        id: r[0], name: r[1], en: r[2], misting: r[7], accent: acc,
+        quarter: QN[r[3]], ring: inner ? 'Внутрішній' : 'Зовнішній', polarity: r[5] === 'push' ? 'Штовхальний' : 'Притягальний',
+        glyphCircle: inner ? ('fill: ' + acc + '; stroke: none') : ('fill: #0E1013; stroke: ' + acc + '; stroke-width: 1.6'),
+        glyphChev: 'fill: none; stroke: ' + (inner ? '#0E1013' : acc) + '; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round',
+        chevTransform: 'rotate(' + dir + ')',
+        pairName: p[1], pairVerb: p[5] === 'push' ? 'штовхальний' : 'притягальний',
+        example: r[12], exampleBook: exampleBook
+      },
+      tabs: tabs,
+      veiled: veiled,
+      shown: !veiled,
+      veilText: metalVeiled ? ('Цей метал з’являється в книзі ' + r[6] + '. Ви позначили, що прочитали менше.') : 'Гемалургію розкрито в книзі 3. Ви позначили, що прочитали менше.',
+      body: bodies[this.state.tab],
+      hasExample: this.state.tab === 0 && exampleBook > 0 && exampleBook <= prog,
+      reveal: function () { var rv = Object.assign({}, self.state.revealed); rv[metalVeiled ? r[0] : key] = true; self.setState({ revealed: rv }); },
+      prev: function () { self.setState({ i: i - 1 }); },
+      next: function () { self.setState({ i: i + 1 }); },
+      goPair: function () { self.setState({ i: pj }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

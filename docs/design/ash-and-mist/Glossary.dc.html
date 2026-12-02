@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Словник</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1013}
+a{color:#9FB3C8}a:hover{color:#C9D6E3}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0E1013; color: #E8E6E1; font-family: Inter, sans-serif; display: flex; flex-direction: column">
+<div aria-hidden="true" style="position: absolute; right: -140px; top: 20px; width: 420px; height: 220px; border-radius: 50%; background: #9FB3C8; opacity: 0.09; filter: blur(60px)"></div>
+
+<header style="position: relative; padding: 22px 20px 0; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px; line-height: 1">Словник</h1>
+<label style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 14px; border: 1px solid #2C333D; background: #15191E">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: #A3A9B2; stroke-width: 2; stroke-linecap: round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16 L20 20"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Пошук у словнику</span>
+<input type="search" placeholder="Пошук: імена, місця, терміни" value="{{query}}" onInput="{{onQuery}}" style="flex: 1 1 auto; min-width: 0; border: 0; outline: none; background: transparent; color: #E8E6E1; font: 400 15px Inter, sans-serif">
+</label>
+<div role="group" aria-label="Групування" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 3px; border-radius: 12px; border: 1px solid #2C333D; gap: 2px">
+<sc-for list="{{modes}}" as="g" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{g.pressed}}" onClick="{{g.pick}}" style="{{g.style}}">{{g.label}}</button>
+</sc-for>
+</div>
+</header>
+
+<div style="position: relative; flex: 1 1 auto; overflow: hidden; padding: 12px 20px 96px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{groups}}" as="gr" hint-placeholder-count="4">
+<section style="border-radius: 16px; border: 1px solid #222830; background: rgba(21, 25, 30, 0.85); overflow: hidden">
+<button type="button" aria-expanded="{{gr.expanded}}" onClick="{{gr.toggle}}" style="width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px; border: 0; background: transparent; color: #E8E6E1; cursor: pointer; font: 600 14px Inter, sans-serif; letter-spacing: 0.02em">
+<span style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="{{gr.dotStyle}}"></span>
+{{gr.title}}
+</span>
+<span style="display: flex; align-items: center; gap: 8px; color: #A3A9B2; font-weight: 500; font-size: 13px">
+{{gr.count}}
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="{{gr.chevStyle}}"><path d="M6 9 L12 15 L18 9"></path></svg>
+</span>
+</button>
+<sc-if value="{{gr.open}}" hint-placeholder-val="{{ true }}">
+<ul style="list-style: none; margin: 0; padding: 0 14px 6px">
+<sc-for list="{{gr.items}}" as="e" hint-placeholder-count="3">
+<li style="padding: 10px 0; border-top: 1px solid #222830">
+<sc-if value="{{e.visible}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+<span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 20px; color: #E8E6E1">{{e.title}}</span>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #A3A9B2">КН. {{e.book}}</span>
+</p>
+<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: #B7BDC5">{{e.def}}</p>
+</sc-if>
+<sc-if value="{{e.veiled}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 10px; border: 1px dashed #4A5563; background: rgba(159, 179, 200, 0.06); color: #A3A9B2; font-size: 13px">
+<span>Сховано в імлі · книга {{e.book}}</span>
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round"><path d="M3 12c3-5 15-5 18 0M5 16c3-3 11-3 14 0M8 8c2-1 6-1 8 0"></path></svg>
+</p>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+</section>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 24px 0 0; text-align: center; color: #A3A9B2; font-size: 14px">Нічого не знайдено в імлі.</p>
+</sc-if>
+</div>
+
+<nav aria-label="Розділи" style="position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 12px 20px; border-top: 1px solid #222830; background: rgba(14, 16, 19, 0.96)">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; color: #A3A9B2; text-decoration: none; font-size: 12px">
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 3v5M12 16v5M3 12h5M16 12h5"></path></svg>
+Коло
+</a>
+<a href="Glossary.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; color: #E8E6E1; text-decoration: none; font-size: 12px; font-weight: 600">
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #8FB4E3; stroke-width: 1.8; stroke-linecap: round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h11"></path></svg>
+Словник
+</a>
+<a href="Welcome.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; color: #A3A9B2; text-decoration: none; font-size: 12px">
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>
+Налаштування
+</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"progress":{"editor":"int","min":1,"max":3,"default":2},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'cat', closed: { 'Люди': true, 'Місця та світ': true }, query: '' };
+  }
+  renderVals() {
+    var self = this;
+    var prog = this.props.progress == null ? 2 : this.props.progress;
+    var CAT_ORDER = ['Магія', 'Імлисті', 'Люди', 'Місця та світ', 'Кандра та Террис', 'Сили'];
+    var CAT_ACC = { 'Магія': '#8FB4E3', 'Імлисті': '#D6B36A', 'Люди': '#C9D6E3', 'Місця та світ': '#86C7B5', 'Кандра та Террис': '#B9A6E0', 'Сили': '#E0A487' };
+    var E = [
+      ['Алломантія', 'Магія', 1, 'Спадковий дар «спалювати» проковтнутий метал і черпати з нього силу.'],
+      ['Спалахнути', 'Магія', 1, 'Спалити метал сильніше, ніж зазвичай: більше сили, але запас тане швидше.'],
+      ['Якір', 'Магія', 1, 'Металевий предмет, від якого алломант відштовхується чи до якого тягнеться.'],
+      ['Мідна хмара', 'Магія', 1, 'Невидиме поле довкола Димника, яке ховає алломантичні пульсації.'],
+      ['Ферухімія', 'Магія', 1, 'Мистецтво запасати власні якості в металоумах, щоб узяти їх пізніше.'],
+      ['Металоум', 'Магія', 1, 'Металева прикраса, у яку ферухімік «складає» силу, вагу чи спогади.'],
+      ['Гемалургія*', 'Магія', 3, 'Мистецтво, що забирає силу в одної людини й передає іншій через металевий шип.'],
+      ['Імлистий', 'Імлисті', 1, 'Алломант, який може спалювати лише один метал.'],
+      ['З-імли-народжений', 'Імлисті', 1, 'Алломант, який може спалювати всі метали.'],
+      ['Монетостріл', 'Імлисті', 1, 'Імлистий, що спалює сталь.'],
+      ['Смикач', 'Імлисті', 1, 'Імлистий, що спалює залізо.'],
+      ['Вен', 'Люди', 1, 'Вулична злодійка, яка несподівано відкриває в собі дар З-імли-народженої.'],
+      ['Кельсі', 'Люди', 1, 'Ватажок злодійської команди, що задумав повалити імперію.'],
+      ['Пан Всевладар', 'Люди', 1, 'Безсмертний імператор, який тисячу років править імперією.'],
+      ['Луґадель', 'Місця та світ', 1, 'Столиця імперії — місто кузень, ткацьких майстерень і попелу.'],
+      ['Гатсінські провалля', 'Місця та світ', 1, 'Печери, де видобували атій і звідки в’язні не поверталися.'],
+      ['Імла', 'Місця та світ', 1, 'Густий туман, що щоночі вкриває землю і якого бояться прості люди.'],
+      ['Хранитель*', 'Кандра та Террис', 1, 'Террисійський ферухімік, що береже в металоумах знання зниклих віровчень.'],
+      ['Кандра*', 'Кандра та Террис', 1, 'Істота без власного скелета, що носить чужі кістки й чужу подобу.'],
+      ['Руїна*', 'Сили', 2, 'Давня сила, що прагне розпаду й кінця всього.'],
+      ['Збереження*', 'Сили', 3, 'Давня сила стабільності й незмінності, протилежна Руїні.']
+    ];
+    var q = (this.state.query || '').toLowerCase();
+    var mode = this.state.mode;
+    var rows = E.map(function (e) {
+      return { title: e[0], cat: e[1], book: e[2], def: e[3], visible: e[2] <= prog, veiled: e[2] > prog };
+    }).filter(function (e) {
+      if (!q) return true;
+      return e.visible && (e.title.toLowerCase().indexOf(q) >= 0 || e.def.toLowerCase().indexOf(q) >= 0);
+    });
+    var keyOf = function (e) {
+      if (mode === 'book') return 'Книга ' + e.book;
+      if (mode === 'az') return e.visible ? e.title.charAt(0).toUpperCase() : '· · ·';
+      return e.cat;
+    };
+    var order = [];
+    var map = {};
+    rows.forEach(function (e) {
+      var k = keyOf(e);
+      if (!map[k]) { map[k] = []; order.push(k); }
+      map[k].push(e);
+    });
+    if (mode === 'cat') order.sort(function (a, b) { return CAT_ORDER.indexOf(a) - CAT_ORDER.indexOf(b); });
+    else order.sort(function (a, b) { return a.localeCompare(b, 'uk'); });
+    var groups = order.map(function (k) {
+      var items = map[k].slice().sort(function (a, b) { return a.title.localeCompare(b.title, 'uk'); });
+      var open = !!q || !self.state.closed[k];
+      var acc = mode === 'cat' ? CAT_ACC[k] : '#9FB3C8';
+      return {
+        title: k,
+        count: String(items.length),
+        items: items,
+        open: open,
+        expanded: open ? 'true' : 'false',
+        toggle: function () { var c = Object.assign({}, self.state.closed); c[k] = !c[k]; self.setState({ closed: c }); },
+        dotStyle: 'width: 8px; height: 8px; border-radius: 50%; background: ' + acc,
+        chevStyle: 'fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform: rotate(' + (open ? 180 : 0) + 'deg)'
+      };
+    });
+    var ML = [['cat', 'Категорії'], ['book', 'Книга'], ['az', 'А–Я']];
+    var modes = ML.map(function (m) {
+      var on = m[0] === mode;
+      return {
+        label: m[1],
+        pressed: on ? 'true' : 'false',
+        pick: function () { self.setState({ mode: m[0], closed: {} }); },
+        style: 'min-height: 40px; border: 0; border-radius: 9px; cursor: pointer; font: ' + (on ? '600' : '500') + ' 13px Inter, sans-serif; background: ' + (on ? '#232A33' : 'transparent') + '; color: ' + (on ? '#E8E6E1' : '#A3A9B2')
+      };
+    });
+    return {
+      query: this.state.query,
+      onQuery: function (ev) { self.setState({ query: ev && ev.target ? ev.target.value : '' }); },
+      modes: modes,
+      groups: groups,
+      empty: groups.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

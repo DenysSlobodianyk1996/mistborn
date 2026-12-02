@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Wheel component</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="{{rootStyle}}">
+<svg viewBox="-112 -112 224 224" width="100%" height="100%" role="img" aria-label="{{aria}}">
+<circle cx="0" cy="0" r="96" style="fill: none; stroke: #2A313A; stroke-width: 0.5"></circle>
+<circle cx="0" cy="0" r="106" style="fill: none; stroke: #20262E; stroke-width: 0.4; stroke-dasharray: 0.6 2.4"></circle>
+<sc-for list="{{segs}}" as="s" hint-placeholder-count="16">
+<g transform="{{s.transform}}" style="{{s.groupStyle}}">
+<path d="{{s.d}}" style="{{s.segStyle}}"></path>
+<circle cx="{{s.gx}}" cy="{{s.gy}}" r="{{s.gr}}" style="{{s.circStyle}}"></circle>
+<path d="M -1.3 -1.9 L 1.1 0 L -1.3 1.9" transform="{{s.chevTransform}}" style="{{s.chevStyle}}"></path>
+<text x="{{s.lx}}" y="{{s.ly}}" style="{{s.labelStyle}}">{{s.label}}</text>
+</g>
+</sc-for>
+<sc-for list="{{quarters}}" as="q" hint-placeholder-count="4">
+<text x="{{q.x}}" y="{{q.y}}" style="{{q.style}}">{{q.label}}</text>
+</sc-for>
+<circle cx="0" cy="0" r="19" style="fill: #11151A; stroke: #3B4552; stroke-width: 0.6"></circle>
+<circle cx="0" cy="0" r="13" style="fill: none; stroke: #9FB3C8; stroke-opacity: 0.35; stroke-width: 0.5"></circle>
+<circle cx="0" cy="0" r="7" style="fill: none; stroke: #9FB3C8; stroke-opacity: 0.55; stroke-width: 0.5"></circle>
+<circle cx="0" cy="0" r="2" style="fill: #9FB3C8; fill-opacity: 0.8"></circle>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["uk","en"],"default":"uk"},"selected":{"editor":"enum","options":["","iron","steel","tin","pewter","zinc","brass","copper","bronze","gold","electrum","atium","malatium","aluminum","duralumin"],"default":""},"progress":{"editor":"int","min":1,"max":3,"default":3},"face":{"editor":"enum","options":["none","down","right"],"default":"none"},"dim":{"editor":"boolean","default":false},"lift":{"editor":"float","min":0,"max":20,"step":1,"default":6},"size":{"editor":"int","min":160,"max":800,"default":520},"$preview":{"width":520,"height":520}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var P = this.props;
+    var lang = P.lang || 'uk';
+    var sel = P.selected || '';
+    var prog = P.progress == null ? 3 : P.progress;
+    var face = P.face || 'none';
+    var dim = !!P.dim;
+    var lift = P.lift == null ? 6 : P.lift;
+    var size = P.size || 520;
+    var ACC = ['#8FB4E3', '#D6B36A', '#B9A6E0', '#86C7B5'];
+    var QL = [['ФІЗИЧНІ', 'PHYSICAL'], ['МЕНТАЛЬНІ', 'MENTAL'], ['ЧАСОВІ', 'TEMPORAL'], ['ПІДСИЛЮВАЛЬНІ', 'ENHANCEMENT']];
+    var M = [
+      ['tin', 0, 'in', 'pull', 'Олово', 'Tin', 1], ['pewter', 0, 'in', 'push', "П'ютер", 'Pewter', 1],
+      ['iron', 0, 'out', 'pull', 'Залізо', 'Iron', 1], ['steel', 0, 'out', 'push', 'Сталь', 'Steel', 1],
+      ['copper', 1, 'in', 'pull', 'Мідь', 'Copper', 1], ['bronze', 1, 'in', 'push', 'Бронза', 'Bronze', 1],
+      ['zinc', 1, 'out', 'pull', 'Цинк', 'Zinc', 1], ['brass', 1, 'out', 'push', 'Латунь', 'Brass', 1],
+      ['gold', 2, 'in', 'pull', 'Золото', 'Gold', 1], ['electrum', 2, 'in', 'push', 'Електрум', 'Electrum', 2],
+      ['atium', 2, 'out', 'pull', 'Атій', 'Atium', 1], ['malatium', 2, 'out', 'push', 'Малатій', 'Malatium', 1],
+      ['aluminum', 3, 'in', 'pull', 'Алюміній', 'Aluminum', 2], ['duralumin', 3, 'in', 'push', 'Дюралюміній', 'Duralumin', 2],
+      ['unknown-a', 3, 'out', 'pull', '?', '?', 0], ['unknown-b', 3, 'out', 'push', '?', '?', 0]
+    ];
+    var R = { 'in': [22, 56], out: [58, 93] };
+    var rad = function (d) { return d * Math.PI / 180; };
+    var f = function (n) { return Math.round(n * 100) / 100; };
+    var pt = function (r, a) { return f(r * Math.cos(rad(a))) + ' ' + f(r * Math.sin(rad(a))); };
+    var span = function (m) {
+      var s = -90 + m[1] * 90 + (m[3] === 'pull' ? 0 : 45);
+      return [s, s + 45];
+    };
+    var rot = 0;
+    if (sel && face !== 'none') {
+      for (var i = 0; i < M.length; i++) {
+        if (M[i][0] === sel) {
+          var sp = span(M[i]);
+          var target = face === 'down' ? 90 : 0;
+          rot = target - (sp[0] + sp[1]) / 2;
+        }
+      }
+    }
+    var segs = M.map(function (m) {
+      var sp = span(m);
+      var a1 = sp[0] + rot + 1.1, a2 = sp[1] + rot - 1.1;
+      var r1 = R[m[2]][0], r2 = R[m[2]][1];
+      var d = 'M ' + pt(r2, a1) + ' A ' + r2 + ' ' + r2 + ' 0 0 1 ' + pt(r2, a2) + ' L ' + pt(r1, a2) + ' A ' + r1 + ' ' + r1 + ' 0 0 0 ' + pt(r1, a1) + ' Z';
+      var am = (a1 + a2) / 2, rm = (r1 + r2) / 2;
+      var cx = rm * Math.cos(rad(am)), cy = rm * Math.sin(rad(am));
+      var acc = ACC[m[1]];
+      var unknown = m[6] === 0;
+      var veiled = !unknown && m[6] > prog;
+      var isSel = m[0] === sel;
+      var inner = m[2] === 'in';
+      var name = lang === 'uk' ? m[4] : m[5];
+      var label = unknown ? '?' : (veiled ? '· · ·' : name);
+      var arc = rad(a2 - a1) * rm;
+      var fs = Math.min(inner ? 6 : 7, (arc * 0.84) / (Math.max(label.length, 3) * 0.58));
+      var gr = inner ? 3.6 : 4.4;
+      var segStyle;
+      if (unknown) segStyle = 'fill: #9FB3C8; fill-opacity: 0.02; stroke: #3B4552; stroke-width: 0.5; stroke-dasharray: 1.4 1.6';
+      else if (veiled) segStyle = 'fill: #9FB3C8; fill-opacity: 0.06; stroke: #4A5563; stroke-width: 0.5; stroke-dasharray: 1.6 1.6';
+      else if (isSel) segStyle = 'fill: ' + acc + '; fill-opacity: 0.34; stroke: ' + acc + '; stroke-width: 1.1; filter: drop-shadow(0 0 3px ' + acc + ')';
+      else segStyle = 'fill: ' + acc + '; fill-opacity: ' + (inner ? 0.08 : 0.13) + '; stroke: #3B4552; stroke-width: 0.6';
+      var circStyle;
+      if (unknown || veiled) circStyle = 'fill: none; stroke: #8D97A3; stroke-width: 0.5; stroke-dasharray: 0.8 0.9';
+      else if (inner) circStyle = 'fill: ' + acc + '; fill-opacity: 0.92; stroke: none';
+      else circStyle = 'fill: #0E1013; stroke: ' + acc + '; stroke-width: 0.8';
+      var dir = m[3] === 'push' ? am : am + 180;
+      var k = gr / 3.6;
+      var chevStyle = (unknown || veiled) ? 'opacity: 0' : ('fill: none; stroke: ' + (inner ? '#0E1013' : acc) + '; stroke-width: 0.85; stroke-linecap: round; stroke-linejoin: round');
+      var tx = 0, ty = 0;
+      if (isSel && lift) { tx = f(lift * Math.cos(rad(am))); ty = f(lift * Math.sin(rad(am))); }
+      return {
+        d: d,
+        transform: 'translate(' + tx + ' ' + ty + ')',
+        groupStyle: (dim && sel && !isSel) ? 'opacity: 0.4' : 'opacity: 1',
+        segStyle: segStyle,
+        gx: f(cx), gy: f(cy - (inner ? 4.2 : 5)), gr: gr,
+        circStyle: circStyle,
+        chevTransform: 'translate(' + f(cx) + ' ' + f(cy - (inner ? 4.2 : 5)) + ') rotate(' + f(dir) + ') scale(' + f(k) + ')',
+        chevStyle: chevStyle,
+        lx: f(cx), ly: f(cy + (inner ? 5.2 : 6.2)),
+        label: label,
+        labelStyle: 'font-family: Inter, sans-serif; font-weight: ' + (isSel ? 600 : 500) + '; font-size: ' + f(fs) + 'px; fill: ' + ((unknown || veiled) ? '#8D97A3' : '#E8E6E1') + '; text-anchor: middle; dominant-baseline: middle'
+      };
+    });
+    var quarters = QL.map(function (q, i) {
+      var a = -45 + i * 90 + rot;
+      return {
+        x: f(103 * Math.cos(rad(a))), y: f(103 * Math.sin(rad(a))),
+        label: lang === 'uk' ? q[0] : q[1],
+        style: 'font-family: Inter, sans-serif; font-weight: 600; font-size: 4.6px; letter-spacing: 0.16em; fill: ' + ACC[i] + '; text-anchor: middle; dominant-baseline: middle'
+      };
+    });
+    return {
+      rootStyle: 'width: 100%; max-width: ' + size + 'px; aspect-ratio: 1 / 1; margin: 0 auto; font-family: Inter, sans-serif',
+      segs: segs,
+      quarters: quarters,
+      aria: lang === 'uk' ? 'Коло Алломантії: 16 металів у чотирьох чвертях' : 'Allomancy Wheel: 16 metals in four quarters'
+    };
+  }
+}
+</script>
+</body>
+</html>

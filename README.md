@@ -12,11 +12,13 @@ Planned as a web app, an installable PWA and an Android app (Capacitor).
 
 ## Status
 
-📐 **Spec stage.** Nothing is implemented yet. Next: the Design phase (visual direction, Wheel, screens, motion), then tickets, then implementation.
+🎨 **Design stage.** Nothing is implemented yet. Design round 1 (Ash & Mist) is in review; after approval come tickets, then implementation.
 
 | Doc | What |
 |---|---|
 | [Spec, issue #1](https://github.com/DenysSlobodianyk1996/mistborn/issues/1) | Problem, user stories, design phase, decisions, testing |
+| [Design canvas](https://claude.ai/artifact/DQheCLtepVWoedhdQ9u1NG) | Live Claude Design canvas (private to the owner) |
+| [`docs/design/`](docs/design/README.md) | Design rounds, local snapshot of the canvas, tokens, open points |
 | [`GLOSSARY.md`](GLOSSARY.md) | Project vocabulary |
 | [`docs/adr/`](docs/adr/) | Decisions and why |
 | [`docs/content-catalogue.md`](docs/content-catalogue.md) | Source material inventory, metal data, translation to-dos |
