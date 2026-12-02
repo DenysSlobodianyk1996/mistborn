@@ -17,7 +17,7 @@ test('Glossary: search by alias → open an entry', async ({ page }) => {
   // A seeAlso link opens its entry (deep link /glossary/:id).
   await kelsier.getByRole('link', { name: 'Вен' }).click();
   await expect(page).toHaveURL(/#\/glossary\/vin$/);
-  await expect(page.getByRole('article', { name: 'Вен' })).toHaveAttribute('aria-current', 'true');
+  await expect(page.getByRole('article', { name: 'Вен', exact: true })).toHaveAttribute('aria-current', 'true');
 });
 
 test("Glossary: a Metal entry's Wheel link opens its Metal detail", async ({ page }) => {
