@@ -1,0 +1,39 @@
+# Allomancy Wheel («Коло Алломантії»)
+
+Unofficial fan reference for Brandon Sanderson's Mistborn trilogy: a clickable Wheel of Metals plus a Glossary. Web app → PWA → Android (Capacitor).
+
+**Status:** documentation and spec only. No app code yet. The spec is [issue #1 "Spec: Allomancy Wheel v1"](https://github.com/DenysSlobodianyk1996/mistborn/issues/1).
+
+**Design gate:** do not implement anything, and don't run `/to-tickets`, until the Design phase in the spec (Claude Design, local or external) is done and the owner has approved it. The approved design may change the spec's Implementation Decisions.
+
+## Read first
+
+- `GLOSSARY.md`: domain language. Use these terms in code, issues and tests.
+- `docs/adr/`: decisions; flag anything that contradicts them.
+- `docs/content-catalogue.md`: what the reference photos contain, the metal data, and what still needs translating.
+
+## Hard rules
+
+- **Legal ([ADR-0001](docs/adr/0001-own-art-own-words-no-scans.md)):** never commit, ship or trace the book photos in `docs/reference/` or `docs/copyrights/` (they're git-ignored). Reuse facts only, and write all content in our own words. Never quote the Ars Arcanum verbatim.
+- **Spoilers:** every content fact carries a First book (1–3). Nothing beyond the reader's Reading progress may render unveiled.
+- **Locales:** UA is the default, EN the second. Every content item exists in both, or the content check fails.
+- **Stack ([ADR-0003](docs/adr/0003-react-not-vue.md)):** React + Vite + TypeScript. `~/work/rest/dot-line` and `~/work/rest/teach-clock` (Vue) show the approach for PWA, Capacitor and signing; don't copy their code.
+- **Android ([ADR-0004](docs/adr/0004-android-builds-local-only.md)):** local APK/AAB builds only. No store, no Android CI/CD, no automatic deploy.
+
+## Git workflow
+
+Work on feature branches in git worktrees; never commit to `main` directly. Commit freely, push feature branches, open pull requests **ready for review**. Merge only when the owner asks.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues on `DenysSlobodianyk1996/mistborn` (`gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
