@@ -12,9 +12,8 @@ const unrevealed: Fact<Localized> = { known: false, firstBook: 3 };
 /**
  * The 16 Segments of the Wheel (ADR-0002). Facts from docs/content-catalogue.md,
  * every summary written in our own words (ADR-0001); names are the Source
- * editions' vocabulary. UA names marked provisional in the catalogue (Електрум,
- * Дюралюміній, Гемалургія, Оловоокий) follow the approved design until #6
- * verifies them. First books follow the catalogue's spoiler tags; Feruchemy
+ * editions' vocabulary. UA terms marked provisional in the catalogue (Електрум,
+ * Дюралюміній, Гемалургія) follow the approved design until #6 verifies them. First books follow the catalogue's spoiler tags; Feruchemy
  * details beyond Sazed's basics are tagged Book 2, Hemalurgy Book 3.
  *
  * Order: Quarter clockwise from the top, Internal before External, Pull before Push.

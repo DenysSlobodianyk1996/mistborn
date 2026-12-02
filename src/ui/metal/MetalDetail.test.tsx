@@ -104,4 +104,29 @@ describe('Metal detail', () => {
     await user.click(within(screen.getByRole('main')).getByRole('link', { name: 'Коло' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Коло Алломантії' })).toBeInTheDocument();
   });
+
+  it('reads in English after switching the Locale', async () => {
+    const { user } = renderApp();
+    await user.click(screen.getByRole('button', { name: 'EN' }));
+    await user.click(screen.getByRole('button', { name: /^Steel —/ }));
+
+    const steel = detail('Steel');
+    expect(steel.getByText(/Coinshot/)).toBeInTheDocument();
+    expect(steel.getByText('Сталь')).toBeInTheDocument();
+    expect(steel.getByRole('tabpanel')).toHaveTextContent(/Pushes nearby metal/);
+
+    await user.click(screen.getByRole('button', { name: 'Previous metal' }));
+    await user.click(screen.getByRole('button', { name: 'Next metal' }));
+    await user.click(screen.getByRole('button', { name: /Pair: Iron — Pull/ }));
+    await user.click(detail('Iron').getByRole('tab', { name: 'Hemalurgy' }));
+    expect(detail('Iron').getByRole('tabpanel')).toHaveTextContent('Steals human strength.');
+  });
+
+  it('says "Not revealed in the trilogy" in English', async () => {
+    const { user } = renderApp();
+    await user.click(screen.getByRole('button', { name: 'EN' }));
+    await user.click(screen.getByRole('button', { name: /^Duralumin —/ }));
+    await user.click(detail('Duralumin').getByRole('tab', { name: 'Feruchemy' }));
+    expect(detail('Duralumin').getByRole('tabpanel')).toHaveTextContent('Not revealed in the trilogy');
+  });
 });

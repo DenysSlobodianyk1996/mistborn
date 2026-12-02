@@ -1,4 +1,4 @@
-import type { Locale } from '../domain/wheel';
+import { LOCALES, type Locale } from '../domain/wheel';
 
 /**
  * Interface strings per Locale (typed dictionary, ADR-0003). Content (Metal
@@ -19,6 +19,7 @@ const uk = {
   navGlossary: 'Словник',
   navSettings: 'Налаштування',
   comingSoon: 'Цей розділ ще в роботі.',
+  localeLabel: 'Мова',
   backToWheel: 'Коло',
   prevMetal: 'Попередній метал',
   nextMetal: 'Наступний метал',
@@ -45,6 +46,7 @@ const en: Strings = {
   navGlossary: 'Glossary',
   navSettings: 'Settings',
   comingSoon: 'This section is on its way.',
+  localeLabel: 'Language',
   backToWheel: 'Wheel',
   prevMetal: 'Previous metal',
   nextMetal: 'Next metal',
@@ -56,3 +58,18 @@ const en: Strings = {
 };
 
 export const STRINGS = { uk, en } satisfies Record<Locale, Strings>;
+
+/** Each Locale's own name on the Locale switch, the same in every Locale. */
+export const LOCALE_NAMES = { uk: 'УКР', en: 'EN' } satisfies Record<Locale, string>;
+
+/**
+ * Every interface string key exists, non-blank, in every Locale. Returns one
+ * message per gap (empty = valid). The `Strings` type catches gaps at compile
+ * time; this is the runtime guard `npm run check` runs.
+ */
+export function checkStrings(dictionary: Partial<Record<string, Record<string, string>>>): string[] {
+  const keys = [...new Set(LOCALES.flatMap((l) => Object.keys(dictionary[l] ?? {})))].sort();
+  return keys.flatMap((key) =>
+    LOCALES.filter((l) => !dictionary[l]?.[key]?.trim()).map((l) => `${key}: missing ${l}`),
+  );
+}
