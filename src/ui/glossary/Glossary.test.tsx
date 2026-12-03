@@ -13,7 +13,7 @@ describe('Glossary screen', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Словник' })).toBeVisible();
     expect(groupings().getByRole('button', { name: 'Категорії' })).toHaveAttribute('aria-pressed', 'true');
     const people = groupButton(/Люди/);
-    expect(people).toHaveTextContent(/Люди\s*36/);
+    expect(people).toHaveTextContent(/Люди\s*40/);
     expect(screen.getByRole('article', { name: 'Кельсі' })).toBeVisible();
   });
 
