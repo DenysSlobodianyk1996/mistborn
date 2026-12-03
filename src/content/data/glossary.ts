@@ -70,7 +70,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
     definition: l(
       'Металева прикраса — браслет, перстень, — у якій ферухімік зберігає накопичене.',
       'A piece of metal jewellery, such as a bracer or ring, in which a Feruchemist keeps what they have stored.'),
-    seeAlso: ['feruchemy', 'sazed', 'tap', 'feruchemist'],
+    seeAlso: ['feruchemy', 'sazed', 'tap', 'feruchemist', 'release'],
   },
   {
     id: 'hemalurgy', category: 'magic', firstBook: 3,
@@ -244,7 +244,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
     definition: l(
       'Північний край і його народ, відомий вишколеними управителями на службі знаті.',
       'A northern land and its people, known for the trained stewards who serve the nobility.'),
-    seeAlso: ['keeper', 'sazed', 'tathingdwen'],
+    seeAlso: ['keeper', 'sazed', 'tathingdwen', 'vedlew'],
   },
   {
     id: 'kandra', category: 'kandra-terris', firstBook: 1,
@@ -404,7 +404,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
     definition: l(
       'Забирати з металоуму те, що ферухімік відклав туди раніше.',
       'To draw back out of a metalmind what a Feruchemist put into it earlier.'),
-    seeAlso: ['feruchemy', 'metalmind', 'feruchemist'],
+    seeAlso: ['feruchemy', 'metalmind', 'feruchemist', 'release'],
   },
   {
     id: 'riot', category: 'magic', firstBook: 1,
@@ -604,7 +604,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
     definition: l(
       'Лорд із Західної Домінії, що приводить військо до Луґаделя; не ходить на власних ногах, грубуватий і хитрий.',
       'A lord from the Western Dominance who brings an army to Luthadel; unable to walk, blunt and cunning.'),
-    seeAlso: ['allrianne', 'siege-of-luthadel', 'dominance'],
+    seeAlso: ['allrianne', 'siege-of-luthadel', 'dominance', 'wellen'],
   },
   {
     id: 'clubs', category: 'people', firstBook: 1,
@@ -646,7 +646,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
     definition: l(
       'Ватажок невеликого селища скаа, яке Еленд і Вен беруть під свій захист.',
       'The leader of a small skaa village that Elend and Vin take under their protection.'),
-    seeAlso: ['elend'],
+    seeAlso: ['elend', 'fedre'],
   },
   {
     id: 'felt', category: 'people', firstBook: 2,
@@ -954,7 +954,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
     definition: l(
       'Укріплене місто серед скель на заході, яким править Йомен.',
       'A fortified city among the western rocks, ruled by Yomen.'),
-    seeAlso: ['yomen', 'storage-cavern'],
+    seeAlso: ['yomen', 'storage-cavern', 'patresen'],
   },
   {
     id: 'final-empire', category: 'places', firstBook: 1,
@@ -962,7 +962,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
     definition: l(
       'Держава, якою Пан Всевладар править тисячу років.',
       'The realm the Lord Ruler has ruled for a thousand years.'),
-    seeAlso: ['lord-ruler', 'dominance', 'ashmounts', 'burnlands', 'new-empire'],
+    seeAlso: ['lord-ruler', 'dominance', 'ashmounts', 'burnlands', 'new-empire', 'fedre'],
   },
   {
     id: 'khlennium', category: 'places', firstBook: 2,
@@ -1010,7 +1010,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
     definition: l(
       'Час, коли під мурами Луґаделя стоять одразу кілька військ.',
       'The time when several armies at once camp outside Luthadel\'s walls.'),
-    seeAlso: ['luthadel', 'straff', 'cett', 'jastes'],
+    seeAlso: ['luthadel', 'straff', 'cett', 'jastes', 'wellen'],
   },
   {
     id: 'steel-ministry', category: 'places', firstBook: 1,
@@ -1034,7 +1034,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
     definition: l(
       'Північне місто, звідки походить Дім Вентур.',
       'The northern city that is the seat of House Venture.'),
-    seeAlso: ['straff', 'quellion', 'storage-cavern'],
+    seeAlso: ['straff', 'quellion', 'storage-cavern', 'streetslot'],
   },
   {
     id: 'collapse', category: 'places', firstBook: 2,
@@ -1067,5 +1067,55 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntryRecord[] = [
       'Місто Останньої Імперії, під яким Пан Всевладар сховав одну зі своїх печер-сховищ. У пізніших виданнях його звуть Статлін.',
       'A city of the Final Empire beneath which the Lord Ruler hid one of his storage caverns. Later printings call it Statlin.'),
     seeAlso: ['storage-cavern'],
+  },
+  // #19: facts checked against the owner's photos of the EN Ars Arcanum
+  {
+    id: 'streetslot', category: 'places', firstBook: 3,
+    title: l('Вуличний рів', 'Streetslot'),
+    definition: l(
+      'Так в Урто кличуть старі канали, з яких давно спустили воду: їх не засипали, тож містяни ходять просто їхнім дном, нижче за будинки.',
+      'Urteau\'s word for its old canals, long since drained; nobody filled them in, so people walk along their beds below the level of the houses.'),
+    seeAlso: ['urteau'],
+  },
+  {
+    id: 'release', category: 'magic', firstBook: 1,
+    title: l('Відпустити', 'Release'),
+    definition: l(
+      'Перестати черпати з металоуму: ферухімік більше не тягне з нього збережену силу.',
+      'To stop tapping a metalmind, so the Feruchemist no longer draws on the power stored in it.'),
+    seeAlso: ['tap', 'metalmind'],
+  },
+  {
+    id: 'fedre', category: 'people', firstBook: 3,
+    title: l('Федре', 'Fedre'),
+    definition: l(
+      'Сумнозвісний пройдисвіт-шляхтич, що у восьмому столітті правління Пана Всевладаря тримав місто Ветітан; найбільше любив котів і канали.',
+      'A notorious noble rogue who held the city of Vetitan in the eighth century of the Lord Ruler\'s reign; best remembered for loving cats and canals.'),
+    seeAlso: ['final-empire', 'fatren'],
+  },
+  {
+    id: 'patresen', category: 'people', firstBook: 3,
+    title: l('Патресен', 'Patresen'),
+    definition: l(
+      'Шляхтянка з Фадрекса, яку цінують за пильне око до помилок у текстах.',
+      'A noblewoman of Fadrex valued for her sharp eye in checking texts for mistakes.'),
+    seeAlso: ['fadrex'],
+  },
+  {
+    id: 'vedlew', category: 'people', firstBook: 3,
+    title: l('Ведлю', 'Vedlew'),
+    definition: l(
+      'Один зі старійшин народу Терріс, що мають найбільшу вагу серед своїх.',
+      'One of the most senior elders of the Terris people.'),
+    seeAlso: ['terris'],
+  },
+  {
+    id: 'wellen', category: 'people', firstBook: 3,
+    title: l('Веллен', 'Wellen'),
+    aliases: [alias(3, 'Веллс', 'Wells')],
+    definition: l(
+      'Вояк Сетта, що прийшов із ним до Луґаделя під час облоги. Єдиний вижив із великої варти тієї ночі, коли Вен і Зейн напали на табір Сетта.',
+      'One of Cett\'s soldiers, brought into Luthadel during the siege. He alone lived through the night Vin and Zane struck Cett\'s camp, out of a large company on watch.'),
+    seeAlso: ['cett', 'siege-of-luthadel'],
   },
 ];
